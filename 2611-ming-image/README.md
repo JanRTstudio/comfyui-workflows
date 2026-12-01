@@ -1,6 +1,6 @@
 # Ming-Image 0.2 Design in ComfyUI: what reads your prompt
 
-Workflows from the JanRT Studio video ([watch on YouTube](YOUTUBE_LINK)). Both are the official ComfyUI template, set the way the video's live demo leaves it, with a how-to note on the canvas.
+Workflows from the JanRT Studio video ([watch on YouTube](https://youtu.be/XQkTcksnm1s)). Both are the official ComfyUI template, set the way the video's live demo leaves it, with a how-to note on the canvas.
 
 | File | What |
 |---|---|

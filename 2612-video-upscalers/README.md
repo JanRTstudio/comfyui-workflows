@@ -1,6 +1,6 @@
 # Four video upscalers in ComfyUI: Kandinsky VSR 2.0, ReCaVSR, RelayVSR, SeedVR2
 
-The workflow from the JanRT Studio video ([watch on YouTube](YOUTUBE_LINK)), set up as the video's live demo: one Load Video, four groups, one per model, all x2. A how-to note sits left of the graph.
+The workflow from the JanRT Studio video ([watch on YouTube](https://youtu.be/ba7CW7z8610)), set up as the video's live demo: one Load Video, four groups, one per model, all x2. A how-to note sits left of the graph.
 
 | File | What |
 |---|---|

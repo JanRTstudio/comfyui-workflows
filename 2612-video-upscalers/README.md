@@ -12,17 +12,17 @@ The workflow from the JanRT Studio video ([watch on YouTube](https://youtu.be/ba
 
 ## Before you run
 
-- **Update ComfyUI** (made on ComfyUI 0.46.0, frontend 1.59.11).
-- **Install our node pack** for Kandinsky VSR and ReCaVSR: [ComfyUI-JanRT-Upscalers](https://github.com/JanRTstudio/ComfyUI-JanRT-Upscalers) v0.2.0. In `ComfyUI/custom_nodes`, run:
+- **Update ComfyUI to v0.46.0 or newer** (made on ComfyUI 0.46.0, frontend 1.59.11). On an older ComfyUI the two ReCaVSR nodes show under "Missing Node Packs" even with our pack installed.
+- **Install our node pack** for Kandinsky VSR and ReCaVSR: [ComfyUI-JanRT-Upscalers](https://github.com/JanRTstudio/ComfyUI-JanRT-Upscalers) v0.2.2. In `ComfyUI/custom_nodes`, run:
 
   ```
-  git clone --branch v0.2.0 https://github.com/JanRTstudio/ComfyUI-JanRT-Upscalers
+  git clone --branch v0.2.2 https://github.com/JanRTstudio/ComfyUI-JanRT-Upscalers
   pip install -r ComfyUI-JanRT-Upscalers/requirements.txt
   ```
 
-  No git? On the pack's page, **Releases > v0.2.0 > Source code (zip)**, unzip it into `ComfyUI/custom_nodes`. The pip line is for Kandinsky VSR only; on the Windows portable build use `python_embeded\python.exe -m pip` (the pack's README has the exact line). Restart ComfyUI: the nodes are under **JanRT/upscale**.
+  No git? On the pack's page, **Releases > v0.2.2 > Source code (zip)**, unzip it into `ComfyUI/custom_nodes`. The pip line is for Kandinsky VSR only; on the Windows portable build use `python_embeded\python.exe -m pip` (the pack's README has the exact line). Restart ComfyUI: the nodes are under **JanRT/upscale**.
 
-  Already have v0.1.0 for the image upscalers? `git fetch --tags` and `git checkout v0.2.0` in its folder, then the pip line.
+  Already have v0.1.0 or v0.2.x? `git fetch --tags` and `git checkout v0.2.2` in its folder, then the pip line.
 - **Get the models:**
 
 | Files | Folder | Size | For |

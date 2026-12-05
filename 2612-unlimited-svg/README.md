@@ -1,6 +1,6 @@
 # Unlimited-SVG in ComfyUI: a picture back into an editable SVG
 
-The workflow from the JanRT Studio video ([watch on YouTube](YOUTUBE_LINK)), set up as the video's live demo. It has four nodes: Load Image, Load Unlimited SVG Model, Image to SVG and Save SVG. A how-to note sits above the graph.
+The workflow from the JanRT Studio video ([watch on YouTube](https://youtu.be/TTBzUlknlL0)), set up as the video's live demo. It has four nodes: Load Image, Load Unlimited SVG Model, Image to SVG and Save SVG. A how-to note sits above the graph.
 
 | File | What |
 |---|---|

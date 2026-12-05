@@ -1,0 +1,434 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 224 1024 576">
+  <metadata>
+                <![CDATA[
+            {
+  "prompt": {
+    "1": {
+      "inputs": {
+        "image": "unlimited_svg_flowchart.png"
+      },
+      "class_type": "LoadImage",
+      "_meta": {
+        "title": "Load Image"
+      },
+      "is_changed": [
+        "43ec4bd63ee4276b8167452c71b16ce7550e1cf079dd2ab65fd24714ef87718e"
+      ]
+    },
+    "2": {
+      "inputs": {
+        "model_name": "unlimited_svg.safetensors"
+      },
+      "class_type": "JanRTUnlimitedSVGLoader",
+      "_meta": {
+        "title": "Load Unlimited SVG Model"
+      }
+    },
+    "3": {
+      "inputs": {
+        "max_length": 30000,
+        "temperature": 0.0,
+        "seed": 0,
+        "image": [
+          "1",
+          0
+        ],
+        "clip": [
+          "2",
+          0
+        ],
+        "mask": [
+          "1",
+          1
+        ]
+      },
+      "class_type": "JanRTUnlimitedSVGImageToSVG",
+      "_meta": {
+        "title": "Image to SVG (Unlimited SVG)"
+      }
+    },
+    "4": {
+      "inputs": {
+        "filename_prefix": "unlimited_svg/flowchart",
+        "svg": [
+          "3",
+          0
+        ]
+      },
+      "class_type": "SaveSVGNode",
+      "_meta": {
+        "title": "Save SVG"
+      }
+    }
+  },
+  "workflow": {
+    "id": "e3ce0272-a577-4908-af54-ece45b851b1e",
+    "revision": 0,
+    "last_node_id": 5,
+    "last_link_id": 4,
+    "nodes": [
+      {
+        "id": 1,
+        "type": "LoadImage",
+        "pos": [
+          0,
+          0
+        ],
+        "size": [
+          460,
+          520
+        ],
+        "flags": {},
+        "order": 0,
+        "mode": 0,
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "IMAGE",
+            "type": "IMAGE",
+            "links": [
+              1
+            ]
+          },
+          {
+            "name": "MASK",
+            "type": "MASK",
+            "links": [
+              2
+            ]
+          }
+        ],
+        "properties": {
+          "Node name for S&R": "LoadImage"
+        },
+        "widgets_values": [
+          "unlimited_svg_flowchart.png",
+          "image"
+        ],
+        "widgets_values_named": {
+          "image": "unlimited_svg_flowchart.png",
+          "upload": "image"
+        }
+      },
+      {
+        "id": 2,
+        "type": "JanRTUnlimitedSVGLoader",
+        "pos": [
+          0,
+          600
+        ],
+        "size": [
+          276.67734375,
+          58
+        ],
+        "flags": {},
+        "order": 1,
+        "mode": 0,
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "CLIP",
+            "type": "CLIP",
+            "links": [
+              3
+            ]
+          }
+        ],
+        "properties": {
+          "Node name for S&R": "JanRTUnlimitedSVGLoader"
+        },
+        "widgets_values": [
+          "unlimited_svg.safetensors"
+        ],
+        "widgets_values_named": {
+          "model_name": "unlimited_svg.safetensors"
+        }
+      },
+      {
+        "id": 3,
+        "type": "JanRTUnlimitedSVGImageToSVG",
+        "pos": [
+          560,
+          0
+        ],
+        "size": [
+          298.866796875,
+          170
+        ],
+        "flags": {},
+        "order": 3,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "image",
+            "type": "IMAGE",
+            "link": 1
+          },
+          {
+            "name": "clip",
+            "type": "CLIP",
+            "link": 3
+          },
+          {
+            "name": "mask",
+            "shape": 7,
+            "type": "MASK",
+            "link": 2
+          }
+        ],
+        "outputs": [
+          {
+            "name": "SVG",
+            "type": "SVG",
+            "links": [
+              4
+            ]
+          }
+        ],
+        "properties": {
+          "Node name for S&R": "JanRTUnlimitedSVGImageToSVG"
+        },
+        "widgets_values": [
+          30000,
+          0,
+          0,
+          "fixed"
+        ],
+        "widgets_values_named": {
+          "max_length": 30000,
+          "temperature": 0,
+          "seed": 0,
+          "control_after_generate": "fixed"
+        }
+      },
+      {
+        "id": 4,
+        "type": "SaveSVGNode",
+        "pos": [
+          1020,
+          0
+        ],
+        "size": [
+          700,
+          520
+        ],
+        "flags": {},
+        "order": 4,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "svg",
+            "type": "SVG",
+            "link": 4
+          }
+        ],
+        "outputs": [
+          {
+            "name": "svg",
+            "type": "SVG",
+            "links": null
+          }
+        ],
+        "properties": {},
+        "widgets_values": [
+          "unlimited_svg/flowchart"
+        ],
+        "widgets_values_named": {
+          "filename_prefix": "unlimited_svg/flowchart"
+        }
+      },
+      {
+        "id": 5,
+        "type": "MarkdownNote",
+        "pos": [
+          0,
+          -520
+        ],
+        "size": [
+          760,
+          380
+        ],
+        "flags": {},
+        "order": 2,
+        "mode": 0,
+        "inputs": [],
+        "outputs": [],
+        "title": "How to use (JanRT Studio)",
+        "properties": {},
+        "widgets_values": [
+          "## Unlimited-SVG: picture to editable SVG (JanRT Studio)\nNeeds our node pack **ComfyUI-JanRT-UnlimitedSVG** (v0.1.0) and unlimited_svg.safetensors in models/text_encoders: see the README.\nPut unlimited_svg_flowchart.png in ComfyUI's input folder: it gives the result in the video (about 15s on a 16 GB card).\n\n1. **Load your picture** (Load Image). Diagrams, charts, CAD drawings, even a screenshot or a scan: labels come back as real text you can edit.\n2. **temperature 0** for diagrams, charts and CAD. Around **0.6** for illustrations and photos (at 0, busy art can loop to max_length).\n3. **On a busy picture, run it twice** (temperature 0.6, new seed) and keep the better one.\n4. **Save SVG** writes the file to output/unlimited_svg. Open it in a browser, Inkscape or a text editor.\n5. Faces and hands can drift, even close up. For a faithful copy of flat art, a classic tracer is closer."
+        ],
+        "widgets_values_named": {
+          "text": "## Unlimited-SVG: picture to editable SVG (JanRT Studio)\nNeeds our node pack **ComfyUI-JanRT-UnlimitedSVG** (v0.1.0) and unlimited_svg.safetensors in models/text_encoders: see the README.\nPut unlimited_svg_flowchart.png in ComfyUI's input folder: it gives the result in the video (about 15s on a 16 GB card).\n\n1. **Load your picture** (Load Image). Diagrams, charts, CAD drawings, even a screenshot or a scan: labels come back as real text you can edit.\n2. **temperature 0** for diagrams, charts and CAD. Around **0.6** for illustrations and photos (at 0, busy art can loop to max_length).\n3. **On a busy picture, run it twice** (temperature 0.6, new seed) and keep the better one.\n4. **Save SVG** writes the file to output/unlimited_svg. Open it in a browser, Inkscape or a text editor.\n5. Faces and hands can drift, even close up. For a faithful copy of flat art, a classic tracer is closer."
+        },
+        "color": "#222",
+        "bgcolor": "#000"
+      }
+    ],
+    "links": [
+      [
+        1,
+        1,
+        0,
+        3,
+        0,
+        "IMAGE"
+      ],
+      [
+        2,
+        1,
+        1,
+        3,
+        2,
+        "MASK"
+      ],
+      [
+        3,
+        2,
+        0,
+        3,
+        1,
+        "CLIP"
+      ],
+      [
+        4,
+        3,
+        0,
+        4,
+        0,
+        "SVG"
+      ]
+    ],
+    "groups": [
+      {
+        "id": "#7a5a24",
+        "title": "Unlimited-SVG  \u00b7  our pinned pack",
+        "bounding": [
+          -30,
+          -100,
+          1780,
+          860
+        ],
+        "color": "#3f789e",
+        "flags": {}
+      }
+    ],
+    "config": {},
+    "extra": {
+      "ds": {
+        "scale": 0.9,
+        "offset": [
+          120,
+          180
+        ]
+      },
+      "frontendVersion": "1.59.11"
+    },
+    "version": 0.4
+  }
+}
+                ]]>
+            </metadata>
+            
+  <defs>
+    <marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#475569" font-size="156.25%"/>
+    </marker>
+  </defs>
+
+  <g id="background">
+    <path d="M0 224H1024V800H0Z" fill="#f7f9fc"/>
+  </g>
+
+  <g id="headings" font-family="Arial, Helvetica, sans-serif" font-size="10">
+    <text x="38" y="274" fill="#0b1829" font-size="22" font-weight="700" data-ocr="Order fulfillment">Order fulfillment</text>
+    <text x="38" y="298" fill="#61748b" font-size="12" data-ocr="Warehouse team · process v2">Warehouse team · process v2</text>
+  </g>
+
+  <g id="flow-connectors" fill="none" stroke="#475569" marker-end="url(#arrowhead)" stroke-width="2">
+    <path d="M140 371H178"/>
+    <path d="M320 371H360"/>
+    <path d="M534 371H579"/>
+    <path d="M751 371H825"/>
+    <path d="M448 426V503"/>
+    <path d="M666 426V503"/>
+    <path d="M896 399V503"/>
+    <path d="M448 559V662"/>
+    <path d="M896 559V657"/>
+    <path d="M826 685H737"/>
+    <path d="M595 685H506"/>
+  </g>
+
+  <g id="restored-connector" font-size="10">
+    <path d="M736 531H774V408L710 403" fill="none" stroke="#475569" stroke-dasharray="6 5" marker-end="url(#arrowhead)" stroke-width="2"/>
+    <text x="780" y="461" fill="#61748b" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" data-ocr="restocked">restocked</text>
+  </g>
+
+  <g id="start" font-size="10">
+    <path d="M47 349H119C131 349 141 359 141 371 141 383 131 393 119 393H47C35 393 26 383 26 371 26 359 35 349 47 349Z" fill="#334155" stroke="#475569" stroke-width="1"/>
+    <text x="83" y="375" text-anchor="middle" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" data-ocr="Start">Start</text>
+  </g>
+
+  <g id="receive-order" font-size="10">
+    <rect x="179" y="344" width="141" height="54" rx="8" fill="#e0f3ff" stroke="#008bd4" stroke-width="2"/>
+    <text x="250" y="375" text-anchor="middle" fill="#0b1829" font-family="Arial, Helvetica, sans-serif" font-size="13" data-ocr="Recieve order">Recieve order</text>
+  </g>
+
+  <g id="payment-decision" font-size="10">
+    <path d="M448 317 534 371 448 426 362 371Z" fill="#fff3cc" stroke="#e57500" stroke-width="2"/>
+    <text x="448" y="365" text-anchor="middle" fill="#0b1829" font-family="Arial, Helvetica, sans-serif" font-size="13" data-ocr="Payment approved?">
+      <tspan x="448" font-weight="700">Payment</tspan>
+      <tspan x="448" dy="18" font-weight="700">approved?</tspan>
+    </text>
+  </g>
+
+  <g id="items-decision" font-size="10">
+    <path d="M666 317 751 371 666 426 579 371Z" fill="#fff3cc" stroke="#e57500" stroke-width="2"/>
+    <text x="666" y="365" text-anchor="middle" fill="#0b1829" font-family="Arial, Helvetica, sans-serif" font-size="13" data-ocr="Items in stock?">
+      <tspan x="666" font-weight="700">Items</tspan>
+      <tspan x="666" dy="18" font-weight="700">in stock?</tspan>
+    </text>
+  </g>
+
+  <g id="pack-items" font-size="10">
+    <rect x="826" y="344" width="141" height="54" rx="8" fill="#e0f3ff" stroke="#008bd4" stroke-width="2"/>
+    <text x="896" y="375" text-anchor="middle" fill="#0b1829" font-family="Arial, Helvetica, sans-serif" font-size="13" data-ocr="Pack items">Pack items</text>
+  </g>
+
+  <g id="cancel-order" font-size="10">
+    <rect x="378" y="504" width="141" height="54" rx="8" fill="#ffe1e1" stroke="#f02027" stroke-width="2"/>
+    <text x="448" y="535" text-anchor="middle" fill="#0b1829" font-family="Arial, Helvetica, sans-serif" font-size="13" data-ocr="Cancel order">Cancel order</text>
+  </g>
+
+  <g id="back-order" font-size="10">
+    <rect x="595" y="504" width="141" height="54" rx="8" fill="#eeeaff" stroke="#7b3cff" stroke-width="2"/>
+    <text x="666" y="535" text-anchor="middle" fill="#0b1829" font-family="Arial, Helvetica, sans-serif" font-size="13" data-ocr="Back-order items">Back-order items</text>
+  </g>
+
+  <g id="print-shipping-label" font-size="10">
+    <rect x="826" y="504" width="141" height="54" rx="8" fill="#e0f3ff" stroke="#008bd4" stroke-width="2"/>
+    <text x="896" y="535" text-anchor="middle" fill="#0b1829" font-family="Arial, Helvetica, sans-serif" font-size="13" data-ocr="Print shipping label">Print shipping label</text>
+  </g>
+
+  <g id="shipment" font-size="10">
+    <rect x="826" y="658" width="141" height="54" rx="8" fill="#e0f3ff" stroke="#008bd4" stroke-width="2"/>
+    <text x="896" y="689" text-anchor="middle" fill="#0b1829" font-family="Arial, Helvetica, sans-serif" font-size="13" data-ocr="Ship parcel">Ship parcel</text>
+  </g>
+
+  <g id="email-tracking" font-size="10">
+    <rect x="595" y="658" width="141" height="54" rx="8" fill="#e0f3ff" stroke="#008bd4" stroke-width="2"/>
+    <text x="666" y="689" text-anchor="middle" fill="#0b1829" font-family="Arial, Helvetica, sans-serif" font-size="13" data-ocr="Email tracking link">Email tracking link</text>
+  </g>
+
+  <g id="end" font-size="10">
+    <path d="M413 663H484C496 663 506 673 506 685 506 696 496 707 484 707H413C401 707 390 696 390 685 390 673 401 663 413 663Z" fill="#334155" stroke="#475569" stroke-width="1"/>
+    <text x="448" y="689" text-anchor="middle" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" data-ocr="End">End</text>
+  </g>
+
+  <g id="branch-labels" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700">
+    <text x="547" y="361" fill="#008000" data-ocr="Yes">Yes</text>
+    <text x="764" y="361" fill="#008000" data-ocr="Yes">Yes</text>
+    <text x="456" y="445" fill="#c00000" data-ocr="No">No</text>
+    <text x="674" y="445" fill="#c00000" data-ocr="No">No</text>
+  </g>
+</svg>

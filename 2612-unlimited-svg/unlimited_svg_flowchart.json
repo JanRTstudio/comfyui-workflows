@@ -1,0 +1,265 @@
+{
+ "id": "e3ce0272-a577-4908-af54-ece45b851b1e",
+ "revision": 0,
+ "last_node_id": 5,
+ "last_link_id": 4,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "LoadImage",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    460,
+    520
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [
+      2
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "unlimited_svg_flowchart.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "unlimited_svg_flowchart.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 2,
+   "type": "JanRTUnlimitedSVGLoader",
+   "pos": [
+    0,
+    600
+   ],
+   "size": [
+    276.67734375,
+    58
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      3
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "JanRTUnlimitedSVGLoader"
+   },
+   "widgets_values": [
+    "unlimited_svg.safetensors"
+   ],
+   "widgets_values_named": {
+    "model_name": "unlimited_svg.safetensors"
+   }
+  },
+  {
+   "id": 3,
+   "type": "JanRTUnlimitedSVGImageToSVG",
+   "pos": [
+    560,
+    0
+   ],
+   "size": [
+    298.866796875,
+    170
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 1
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 3
+    },
+    {
+     "name": "mask",
+     "shape": 7,
+     "type": "MASK",
+     "link": 2
+    }
+   ],
+   "outputs": [
+    {
+     "name": "SVG",
+     "type": "SVG",
+     "links": [
+      4
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "JanRTUnlimitedSVGImageToSVG"
+   },
+   "widgets_values": [
+    30000,
+    0,
+    0,
+    "fixed"
+   ],
+   "widgets_values_named": {
+    "max_length": 30000,
+    "temperature": 0,
+    "seed": 0,
+    "control_after_generate": "fixed"
+   }
+  },
+  {
+   "id": 4,
+   "type": "SaveSVGNode",
+   "pos": [
+    1020,
+    0
+   ],
+   "size": [
+    700,
+    520
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "svg",
+     "type": "SVG",
+     "link": 4
+    }
+   ],
+   "outputs": [
+    {
+     "name": "svg",
+     "type": "SVG",
+     "links": null
+    }
+   ],
+   "properties": {},
+   "widgets_values": [
+    "unlimited_svg/flowchart"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "unlimited_svg/flowchart"
+   }
+  },
+  {
+   "id": 5,
+   "type": "MarkdownNote",
+   "pos": [
+    0,
+    -390
+   ],
+   "size": [
+    760,
+    250
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "How to use (JanRT Studio)",
+   "properties": {},
+   "widgets_values": [
+    "## Unlimited-SVG: picture to editable SVG (JanRT Studio)\nNeeds our node pack **ComfyUI-JanRT-UnlimitedSVG** (v0.1.0) and unlimited_svg.safetensors in models/text_encoders: see the README.\nPut unlimited_svg_flowchart.png in ComfyUI's input folder: it gives the result in the video (about 15s on a 16 GB card).\n\n1. **Load your picture** (Load Image). Diagrams, charts, CAD drawings, even a screenshot or a scan: labels come back as real text you can edit.\n2. **temperature 0** for diagrams, charts and CAD. Around **0.6** for illustrations and photos (at 0, busy art can loop to max_length).\n3. **On a busy picture, run it twice** (temperature 0.6, new seed) and keep the better one.\n4. **Save SVG** writes the file to output/unlimited_svg. Open it in a browser, Inkscape or a text editor.\n5. Faces and hands can drift, even close up. For a faithful copy of flat art, a classic tracer is closer."
+   ],
+   "widgets_values_named": {
+    "text": "## Unlimited-SVG: picture to editable SVG (JanRT Studio)\nNeeds our node pack **ComfyUI-JanRT-UnlimitedSVG** (v0.1.0) and unlimited_svg.safetensors in models/text_encoders: see the README.\nPut unlimited_svg_flowchart.png in ComfyUI's input folder: it gives the result in the video (about 15s on a 16 GB card).\n\n1. **Load your picture** (Load Image). Diagrams, charts, CAD drawings, even a screenshot or a scan: labels come back as real text you can edit.\n2. **temperature 0** for diagrams, charts and CAD. Around **0.6** for illustrations and photos (at 0, busy art can loop to max_length).\n3. **On a busy picture, run it twice** (temperature 0.6, new seed) and keep the better one.\n4. **Save SVG** writes the file to output/unlimited_svg. Open it in a browser, Inkscape or a text editor.\n5. Faces and hands can drift, even close up. For a faithful copy of flat art, a classic tracer is closer."
+   },
+   "color": "#222",
+   "bgcolor": "#000"
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   3,
+   0,
+   "IMAGE"
+  ],
+  [
+   2,
+   1,
+   1,
+   3,
+   2,
+   "MASK"
+  ],
+  [
+   3,
+   2,
+   0,
+   3,
+   1,
+   "CLIP"
+  ],
+  [
+   4,
+   3,
+   0,
+   4,
+   0,
+   "SVG"
+  ]
+ ],
+ "groups": [
+  {
+   "id": "#7a5a24",
+   "title": "Unlimited-SVG  \u00b7  our pinned pack",
+   "bounding": [
+    -30,
+    -100,
+    1780,
+    860
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.6621212121212121,
+   "offset": [
+    635.1945080091533,
+    711.0297482837528
+   ]
+  },
+  "frontendVersion": "1.59.11"
+ },
+ "version": 0.4
+}

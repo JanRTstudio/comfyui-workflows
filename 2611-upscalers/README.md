@@ -18,15 +18,17 @@ Workflows from the JanRT Studio video ([watch on YouTube](https://youtu.be/dkIuG
 - **Install our node pack** for Kandinsky and Steppe: [ComfyUI-JanRT-Upscalers](https://github.com/JanRTstudio/ComfyUI-JanRT-Upscalers). In `ComfyUI/custom_nodes`, run:
 
   ```
-  git clone --branch v0.1.0 https://github.com/JanRTstudio/ComfyUI-JanRT-Upscalers
+  git clone --branch v0.2.3 https://github.com/JanRTstudio/ComfyUI-JanRT-Upscalers
   ```
 
-  No git? On the pack's page, **Releases > v0.1.0 > Source code (zip)**, and unzip it into `ComfyUI/custom_nodes`. No `pip install` needed. Restart ComfyUI: the nodes are under **JanRT/upscale**. The pack's README has the hashes it checks.
+  No git? On the pack's page, **Releases > v0.2.3 > Source code (zip)**, and unzip it into `ComfyUI/custom_nodes`. No `pip install` needed for these two. Restart ComfyUI: the nodes are under **JanRT/upscale**. The pack's README has the hashes it checks.
+
+  Already have the pack? In its folder run `git fetch --tags` and `git checkout v0.2.3`, then restart ComfyUI. Since v0.2.3 Kandinsky loads with core **Load Diffusion Model**, so download `upscalers_kandinsky` again if you saved the old one.
 - **Get the models:**
 
 | File | Folder | Size | For |
 |---|---|---|---|
-| [Kandinsky ImageSR 2.0](https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0): the `transformer` folder (3 shards + `config.json`) | `models/kandinsky_sr/Kandinsky-ImageSR-2.0/transformer/` | 10.2 GB | Kandinsky |
+| [Kandinsky ImageSR 2.0](https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0/tree/main/transformer): the 3 `diffusion_pytorch_model-0000N-of-00003` files from its `transformer` folder (no `config.json` needed) | `models/diffusion_models/Kandinsky-ImageSR-2.0/` | 10.2 GB | Kandinsky |
 | [`ae.safetensors`](https://huggingface.co/Comfy-Org/z_image_turbo/tree/main/split_files/vae) (FLUX.1 VAE) | `models/vae/` | 335 MB | Kandinsky |
 | [`steppe_wan_2_1_200M_1step.safetensors`](https://huggingface.co/TensorForger/Steppe-Wan2.1) | `models/latent_upscale_models/` | 445 MB | Steppe for Krea 2, Qwen-Image, Wan |
 | [`steppe_flux_2_200M_1step.safetensors`](https://huggingface.co/TensorForger/Steppe-Flux.2) | `models/latent_upscale_models/` | 385 MB | Steppe for FLUX.2, FLUX 3 Klein, MOSS-Image (not used here) |
@@ -47,8 +49,8 @@ Workflows from the JanRT Studio video ([watch on YouTube](https://youtu.be/dkIuG
 - **Steppe only takes latents** from its model families, so it can't fix an old photo. Use Kandinsky or SeedVR2 on pictures you already have.
 - **SeedVR2: set color correction to lab** (in the SeedVR2 node). The template ships "none", which leaves colors more saturated and darker than your picture; lab keeps your picture's colors. Our workflow already has lab.
 - **SeedVR2:** skip the 3B model. It over-sharpens.
-- **Kandinsky:** keep the loader on bf16. fp8 saves little on 16 GB and changes the output slightly.
+- **Kandinsky:** in Load Diffusion Model, pick the `00001` file (it loads all three) and keep weight_dtype on default. fp8 saves little on 16 GB and changes the output slightly.
 
-## Licences
+## Licenses
 
 The workflows are free to use (MIT, like this repo). Kandinsky ImageSR 2.0 and Steppe are MIT, SeedVR2 is Apache 2.0, the FLUX.1 VAE is Apache 2.0. Krea 2 is under the [Krea 2 Community License](https://huggingface.co/krea/Krea-2-Turbo/blob/main/LICENSE.pdf): read it before you use the model or its outputs. The input pictures are AI images made for the video.

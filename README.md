@@ -20,6 +20,10 @@ Then drag the `.json` or the `.png` onto the ComfyUI canvas.
 | 2026-11 | Draw boxes, get the picture: layout control in ComfyUI ([YouTube](https://youtu.be/-iY5BTYSgxU)) | [2611-layout-boxes](2611-layout-boxes) | FLUX 3 Image Klein, MOSS-Image |
 | 2026-11 | This AI image model proofreads itself: SenseNova U1.6 in ComfyUI ([YouTube](https://youtu.be/c_WvoYA_Y5k)) | [2611-sensenova](2611-sensenova) | SenseNova U1.6 |
 | 2026-11 | 5 MiniMax H3 Image Tips You Need to Know (Tested & Explained in ComfyUI) ([YouTube](https://youtu.be/iJ4EWYyxYuA)) | [2611-minimax-h3](2611-minimax-h3) | MiniMax H3 Image |
+| 2026-11 | Kandinsky ImageSR 2.0 vs SeedVR2 vs Steppe: Which Upscaler Wins in ComfyUI? ([YouTube](https://youtu.be/dkIuGegSpNw)) | [2611-upscalers](2611-upscalers) | Kandinsky ImageSR 2.0, Steppe, SeedVR2 |
+| 2026-11 | Ming-Image 0.2: Why It Makes Up Text & How to Fix It (Tested & Explained in ComfyUI) ([YouTube](https://youtu.be/XQkTcksnm1s)) | [2611-ming-image](2611-ming-image) | Ming-Image 0.2 |
+| 2026-12 | Kandinsky VSR vs SeedVR2 vs ReCaVSR vs RelayVSR: Which Is Closest to Real? (Tested in ComfyUI) ([YouTube](https://youtu.be/ba7CW7z8610)) | [2612-video-upscalers](2612-video-upscalers) | Kandinsky VSR 2.0, ReCaVSR, RelayVSR, SeedVR2 |
+| 2026-12 | Unlimited-SVG: Turn a Picture Back into an Editable SVG (Tested & Explained in ComfyUI) ([YouTube](https://youtu.be/TTBzUlknlL0)) | [2612-unlimited-svg](2612-unlimited-svg) | Unlimited-SVG |
 
 Each folder says which ComfyUI version it was made on. If a node shows a red outline, update ComfyUI first.
 

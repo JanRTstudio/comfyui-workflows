@@ -1,6 +1,6 @@
 # MiniMax H3 Image in ComfyUI: 5 tips, tested and explained
 
-Workflows from the JanRT Studio video ([watch on YouTube](YOUTUBE_LINK)). Both are the official ComfyUI templates, set up the way the video ends: smaller model files that run on a 16 GB GPU, the prompt enhancer off, and a how-to note on the canvas.
+Workflows from the JanRT Studio video ([watch on YouTube](https://youtu.be/iJ4EWYyxYuA)). Both are the official ComfyUI templates, set up the way the video ends: smaller model files that run on a 16 GB GPU, the prompt enhancer off, and a how-to note on the canvas.
 
 | File | What |
 |---|---|

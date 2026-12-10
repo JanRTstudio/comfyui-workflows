@@ -24,6 +24,7 @@ Then drag the `.json` or the `.png` onto the ComfyUI canvas.
 | 2026-11 | Ming-Image 0.2: Why It Makes Up Text & How to Fix It (Tested & Explained in ComfyUI) ([YouTube](https://youtu.be/XQkTcksnm1s)) | [2611-ming-image](2611-ming-image) | Ming-Image 0.2 |
 | 2026-12 | Kandinsky VSR vs SeedVR2 vs ReCaVSR vs RelayVSR: Which Is Closest to Real? (Tested in ComfyUI) ([YouTube](https://youtu.be/ba7CW7z8610)) | [2612-video-upscalers](2612-video-upscalers) | Kandinsky VSR 2.0, ReCaVSR, RelayVSR, SeedVR2 |
 | 2026-12 | Unlimited-SVG: Turn a Picture Back into an Editable SVG (Tested & Explained in ComfyUI) ([YouTube](https://youtu.be/TTBzUlknlL0)) | [2612-unlimited-svg](2612-unlimited-svg) | Unlimited-SVG |
+| 2026-12 | BiRefNet V2 vs 6 Background Removers: Only One Sees Through Glass (Tested in ComfyUI) ([YouTube](https://youtu.be/8Q5jwv_iUNQ)) | [2612-background-removal](2612-background-removal) | BiRefNet v1, BiRefNet V2, Lucida, BEN3 ([our node](https://github.com/JanRTstudio/ComfyUI-JanRT-BEN3)), WeVisOne-VL, RMBG 3.0, Qwen 2.1 |
 
 Each folder says which ComfyUI version it was made on. If a node shows a red outline, update ComfyUI first.
 
@@ -31,6 +32,6 @@ Each folder says which ComfyUI version it was made on. If a node shows a red out
 
 Ask in the video's comments, or open an Issue here if something in a workflow doesn't load or run.
 
-## Licence
+## License
 
-The workflows are MIT licensed: use them, change them, share them. The models they load have their own licences, linked in each folder's README.
+The workflows are MIT licensed: use them, change them, share them. The models they load have their own licenses, linked in each folder's README.

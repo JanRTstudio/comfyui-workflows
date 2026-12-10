@@ -1,6 +1,6 @@
 # Background removal in ComfyUI: 3 ways, one workflow
 
-The workflow from the JanRT Studio video ([watch on YouTube](YOUTUBE_LINK)), set up as the video's live demo. It is three of ComfyUI's own templates side by side, one group each, with a how-to note above them. Core nodes only: no custom nodes.
+The workflow from the JanRT Studio video ([watch on YouTube](https://youtu.be/8Q5jwv_iUNQ)), set up as the video's live demo. It is three of ComfyUI's own templates side by side, one group each, with a how-to note above them. Core nodes only: no custom nodes.
 
 | File | What |
 |---|---|

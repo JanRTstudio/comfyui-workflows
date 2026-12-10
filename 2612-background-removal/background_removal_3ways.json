@@ -1,0 +1,3399 @@
+{
+ "id": "64f1123f-2d68-488d-a464-5151dea4c189",
+ "revision": 0,
+ "last_node_id": 477,
+ "last_link_id": 731,
+ "nodes": [
+  {
+   "id": 17,
+   "type": "LoadImage",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    290,
+    340
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoadImage",
+    "enableTabs": false,
+    "tabWidth": 65,
+    "tabXOffset": 10,
+    "hasSecondTab": false,
+    "secondTabText": "Send Back",
+    "secondTabOffset": 80,
+    "secondTabWidth": 65,
+    "cnr_id": "comfy-core",
+    "ver": "0.19.3"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      15
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": null
+    }
+   ],
+   "widgets_values": [
+    "bgremoval_cat.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "bgremoval_cat.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 19,
+   "type": "5b40ca21-ba1a-41d5-b403-4d2d7acdc195",
+   "pos": [
+    339.3983919009461,
+    0.20506885475856507
+   ],
+   "size": [
+    349.609375,
+    145.9375
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "properties": {
+    "previewExposures": []
+   },
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 15
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      14
+     ]
+    },
+    {
+     "name": "mask",
+     "type": "MASK",
+     "links": [
+      16
+     ]
+    }
+   ],
+   "widgets_values": [
+    "birefnet.safetensors"
+   ],
+   "widgets_values_named": {
+    "bg_removal_name": "birefnet.safetensors"
+   }
+  },
+  {
+   "id": 18,
+   "type": "SaveImage",
+   "pos": [
+    745.7434423971281,
+    0.12170758169395413
+   ],
+   "size": [
+    300,
+    340
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 14
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": null
+    }
+   ],
+   "widgets_values": [
+    "bgremoval/cat_birefnet"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "bgremoval/cat_birefnet"
+   }
+  },
+  {
+   "id": 20,
+   "type": "MaskPreview",
+   "pos": [
+    1105.743442397128,
+    0.9718352970437536
+   ],
+   "size": [
+    225,
+    280
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "MaskPreview"
+   },
+   "inputs": [
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 16
+    }
+   ],
+   "outputs": [
+    {
+     "name": "mask",
+     "type": "MASK",
+     "links": null
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "type": "LoadImage",
+   "pos": [
+    0,
+    1090.121707581694
+   ],
+   "size": [
+    320,
+    340
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      22,
+      48
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "slot_index": 1,
+     "links": []
+    }
+   ],
+   "widgets_values": [
+    "bgremoval_coffee.jpg",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "bgremoval_coffee.jpg",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 36,
+   "type": "1d74ebdb-3aaa-4d28-84fc-abf8b61daae2",
+   "pos": [
+    380,
+    1090.121707581694
+   ],
+   "size": [
+    330,
+    380
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "properties": {
+    "previewExposures": []
+   },
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 22
+    },
+    {
+     "name": "bboxes",
+     "shape": 7,
+     "type": "BOUNDING_BOX",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "masks",
+     "type": "MASK",
+     "links": [
+      46
+     ]
+    },
+    {
+     "name": "bboxes",
+     "type": "BOUNDING_BOX",
+     "links": [
+      47
+     ]
+    },
+    {
+     "name": "points",
+     "type": "STRING",
+     "links": null
+    },
+    {
+     "name": "text",
+     "type": "STRING",
+     "links": []
+    },
+    {
+     "label": "foreground_image",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      51
+     ]
+    },
+    {
+     "label": "background_image",
+     "name": "IMAGE_1",
+     "type": "IMAGE",
+     "links": [
+      52
+     ]
+    }
+   ],
+   "widgets_values": [
+    "segmentation",
+    "hand and coffee bag",
+    false,
+    4096,
+    "wevisone_vl_2b_int8_convrot.safetensors"
+   ],
+   "widgets_values_named": {
+    "task": "segmentation",
+    "query": "hand and coffee bag",
+    "individual_masks": false,
+    "max_length": 4096,
+    "clip_name": "wevisone_vl_2b_int8_convrot.safetensors"
+   }
+  },
+  {
+   "id": 41,
+   "type": "MaskPreview",
+   "pos": [
+    920,
+    740.121707581694
+   ],
+   "size": [
+    310,
+    290
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "MaskPreview"
+   },
+   "inputs": [
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 46
+    }
+   ],
+   "outputs": [
+    {
+     "name": "mask",
+     "type": "MASK",
+     "links": null
+    }
+   ]
+  },
+  {
+   "id": 42,
+   "type": "DrawBBoxes",
+   "pos": [
+    920,
+    1080.121707581694
+   ],
+   "size": [
+    150,
+    50
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "DrawBBoxes"
+   },
+   "inputs": [
+    {
+     "name": "bboxes",
+     "type": "BOUNDING_BOX",
+     "link": 47
+    },
+    {
+     "name": "image",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 48
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out_image",
+     "type": "IMAGE",
+     "links": [
+      50
+     ]
+    }
+   ]
+  },
+  {
+   "id": 44,
+   "type": "PreviewImage",
+   "pos": [
+    1250,
+    1080.121707581694
+   ],
+   "size": [
+    360,
+    410
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PreviewImage"
+   },
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 50
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": null
+    }
+   ]
+  },
+  {
+   "id": 45,
+   "type": "PreviewImage",
+   "pos": [
+    920,
+    1200.121707581694
+   ],
+   "size": [
+    270,
+    290
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PreviewImage"
+   },
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 51
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": []
+    }
+   ]
+  },
+  {
+   "id": 46,
+   "type": "PreviewImage",
+   "pos": [
+    920,
+    1540.121707581694
+   ],
+   "size": [
+    270,
+    390
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PreviewImage"
+   },
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 52
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": []
+    }
+   ]
+  },
+  {
+   "id": 470,
+   "type": "LoadImage",
+   "pos": [
+    0,
+    2330.121707581694
+   ],
+   "size": [
+    340,
+    460
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      704,
+      707
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": null
+    }
+   ],
+   "widgets_values": [
+    "bgremoval_glass.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "bgremoval_glass.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 459,
+   "type": "bc1c967a-7f6a-4be9-a372-dad16e4f28e3",
+   "pos": [
+    410,
+    2330.121707581694
+   ],
+   "size": [
+    420,
+    740
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "properties": {
+    "previewExposures": []
+   },
+   "inputs": [
+    {
+     "label": "image_1",
+     "name": "images.image_1",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 704
+    },
+    {
+     "label": "image_2",
+     "name": "images.image_2",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "label": "image_3",
+     "name": "images.image_3",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "label": "image_4",
+     "name": "images.image_4",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "label": "image_5",
+     "name": "images.image_5_1",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "label": "image_6",
+     "name": "images.image_6",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "label": "image_7",
+     "name": "images.image_7",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "label": "image_8",
+     "name": "images.image_8",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "label": "image_9",
+     "name": "images.image_9",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "label": "image_10",
+     "name": "images.image_10",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "label": "positive_prompt",
+     "name": "prompt",
+     "type": "STRING",
+     "widget": {
+      "name": "prompt"
+     },
+     "link": null
+    },
+    {
+     "label": "steps",
+     "name": "steps",
+     "type": "INT",
+     "widget": {
+      "name": "steps"
+     },
+     "link": null
+    },
+    {
+     "label": "custom_size",
+     "name": "switch",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "switch"
+     },
+     "link": null
+    },
+    {
+     "label": "sampler",
+     "name": "scheduler",
+     "type": "COMBO",
+     "widget": {
+      "name": "scheduler"
+     },
+     "link": null
+    },
+    {
+     "label": "scheduler",
+     "name": "scheduler_1",
+     "type": "COMBO",
+     "widget": {
+      "name": "scheduler_1"
+     },
+     "link": null
+    },
+    {
+     "label": "cache_device",
+     "name": "device",
+     "type": "COMBO",
+     "widget": {
+      "name": "device"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      672
+     ]
+    }
+   ],
+   "widgets_values": [
+    0,
+    "Remove the background, and output a PNG image",
+    "",
+    1,
+    25,
+    false,
+    1024,
+    1024,
+    "euler",
+    "simple",
+    1,
+    "qwen_image_2.1_int8_convrot.safetensors",
+    "qwen3vl_8b_int8_convrot.safetensors",
+    "qwen_image_2.1_vae_bf16.safetensors",
+    "auto",
+    "default"
+   ],
+   "widgets_values_named": {
+    "resolution": 0,
+    "prompt": "Remove the background, and output a PNG image",
+    "negative_prompt": "",
+    "cfg": 1,
+    "steps": 25,
+    "switch": false,
+    "width": 1024,
+    "height": 1024,
+    "scheduler": "euler",
+    "scheduler_1": "simple",
+    "seed": 1,
+    "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+    "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+    "vae_name": "qwen_image_2.1_vae_bf16.safetensors",
+    "device": "auto",
+    "dtype": "default"
+   }
+  },
+  {
+   "id": 461,
+   "type": "SaveImageAdvanced",
+   "pos": [
+    880,
+    2330.121707581694
+   ],
+   "size": [
+    710,
+    760
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "properties": {},
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 672
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": [
+      708
+     ]
+    }
+   ],
+   "widgets_values": [
+    "bgremoval/glass_qwen",
+    "png",
+    "8-bit",
+    "sRGB",
+    "auto"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "bgremoval/glass_qwen",
+    "format": "png",
+    "format.bit_depth": "8-bit",
+    "format.input_color_space": "sRGB",
+    "format.channels": "auto"
+   }
+  },
+  {
+   "id": 472,
+   "type": "ImageCompare",
+   "pos": [
+    1630,
+    2330.121707581694
+   ],
+   "size": [
+    660,
+    760
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ImageCompare"
+   },
+   "inputs": [
+    {
+     "name": "image_a",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 707
+    },
+    {
+     "name": "image_b",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 708
+    }
+   ],
+   "outputs": [],
+   "widgets_values": [],
+   "widgets_values_named": {}
+  },
+  {
+   "id": 477,
+   "type": "MarkdownNote",
+   "pos": [
+    0,
+    -530
+   ],
+   "size": [
+    900,
+    300
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "properties": {},
+   "inputs": [],
+   "outputs": [],
+   "title": "How to use (JanRT Studio)",
+   "widgets_values": [
+    "## Background removal, 3 ways (JanRT Studio)\nCore ComfyUI nodes only (v0.48.0 or newer). Put bgremoval_cat.png, bgremoval_coffee.jpg and bgremoval_glass.png in ComfyUI's input folder. Models: see the README.\nRun one group at a time: click its Save or Preview node, then the play button on the selection toolbar.\n\n1. **Remove Background (blue)**: one node. Open it to pick the model: BiRefNet, BiRefNet V2 or Lucida. Under a second per photo.\n2. **WeVisOne-VL (green)**: type what to cut. Name everything you want kept: \"hand and coffee bag\", not \"hand holding a coffee bag\".\n3. **Qwen Image 2.1 (amber)**: for glass and veils. It redraws the picture without the background, see-through included. Keep the resolution set: at a big photo's full size it took three minutes.\n\nMask models keep the original colors, so what you see through glass stays in the cutout. Qwen paints new see-through pixels, but it's a new picture, not your pixels. Qwen Image 2.1 is non-commercial."
+   ],
+   "widgets_values_named": {
+    "text": "## Background removal, 3 ways (JanRT Studio)\nCore ComfyUI nodes only (v0.48.0 or newer). Put bgremoval_cat.png, bgremoval_coffee.jpg and bgremoval_glass.png in ComfyUI's input folder. Models: see the README.\nRun one group at a time: click its Save or Preview node, then the play button on the selection toolbar.\n\n1. **Remove Background (blue)**: one node. Open it to pick the model: BiRefNet, BiRefNet V2 or Lucida. Under a second per photo.\n2. **WeVisOne-VL (green)**: type what to cut. Name everything you want kept: \"hand and coffee bag\", not \"hand holding a coffee bag\".\n3. **Qwen Image 2.1 (amber)**: for glass and veils. It redraws the picture without the background, see-through included. Keep the resolution set: at a big photo's full size it took three minutes.\n\nMask models keep the original colors, so what you see through glass stays in the cutout. Qwen paints new see-through pixels, but it's a new picture, not your pixels. Qwen Image 2.1 is non-commercial."
+   },
+   "color": "#222",
+   "bgcolor": "#000"
+  }
+ ],
+ "links": [
+  [
+   14,
+   19,
+   0,
+   18,
+   0,
+   "IMAGE"
+  ],
+  [
+   15,
+   17,
+   0,
+   19,
+   0,
+   "IMAGE"
+  ],
+  [
+   16,
+   19,
+   1,
+   20,
+   0,
+   "MASK"
+  ],
+  [
+   22,
+   10,
+   0,
+   36,
+   0,
+   "IMAGE"
+  ],
+  [
+   46,
+   36,
+   0,
+   41,
+   0,
+   "MASK"
+  ],
+  [
+   47,
+   36,
+   1,
+   42,
+   0,
+   "BOUNDING_BOX"
+  ],
+  [
+   48,
+   10,
+   0,
+   42,
+   1,
+   "IMAGE"
+  ],
+  [
+   50,
+   42,
+   0,
+   44,
+   0,
+   "IMAGE"
+  ],
+  [
+   51,
+   36,
+   4,
+   45,
+   0,
+   "IMAGE"
+  ],
+  [
+   52,
+   36,
+   5,
+   46,
+   0,
+   "IMAGE"
+  ],
+  [
+   707,
+   470,
+   0,
+   472,
+   0,
+   "IMAGE"
+  ],
+  [
+   708,
+   461,
+   0,
+   472,
+   1,
+   "IMAGE"
+  ],
+  [
+   704,
+   470,
+   0,
+   459,
+   0,
+   "IMAGE"
+  ],
+  [
+   672,
+   459,
+   0,
+   461,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [
+  {
+   "id": "#3f6e8c",
+   "title": "BiRefNet  ·  Remove Background template",
+   "bounding": [
+    -40.00072297813449,
+    -130.00013498292185,
+    1410.7429406438127,
+    510.1215944383108
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": "#5a7a3a",
+   "title": "WeVisOne-VL  ·  type what to cut",
+   "bounding": [
+    -40.00072297813449,
+    610.1213748400519,
+    1689.9995039091593,
+    1359.999621875749
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": "#7a5a24",
+   "title": "Qwen Image 2.1  ·  for glass and veils",
+   "bounding": [
+    -40.00072297813449,
+    2200.1209121004636,
+    2369.9990798103545,
+    931.9999096862839
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  }
+ ],
+ "definitions": {
+  "subgraphs": [
+   {
+    "id": "5b40ca21-ba1a-41d5-b403-4d2d7acdc195",
+    "version": 1,
+    "state": {
+     "lastGroupId": 37,
+     "lastNodeId": 477,
+     "lastLinkId": 731,
+     "lastRerouteId": 9
+    },
+    "revision": 0,
+    "config": {},
+    "name": "Remove Background (BiRefNet)",
+    "inputNode": {
+     "id": -10,
+     "bounding": [
+      -6728.534070722246,
+      1475.2619799128663,
+      150.9140625,
+      88
+     ]
+    },
+    "outputNode": {
+     "id": -20,
+     "bounding": [
+      -6169.049695722246,
+      1475.2619799128663,
+      128,
+      88
+     ]
+    },
+    "inputs": [
+     {
+      "id": "7bc321cd-df31-4c39-aaf7-7f0d01326189",
+      "name": "image",
+      "type": "IMAGE",
+      "linkIds": [
+       5,
+       7
+      ],
+      "localized_name": "image",
+      "pos": [
+       -6601.620008222246,
+       1499.2619799128663
+      ]
+     },
+     {
+      "id": "e89d2cd8-daa3-4e29-8a69-851db85072cb",
+      "name": "bg_removal_name",
+      "type": "COMBO",
+      "linkIds": [
+       12
+      ],
+      "pos": [
+       -6601.620008222246,
+       1519.2619799128663
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "id": "16e7863c-4c38-46c2-aa74-e82991fbfe8d",
+      "name": "IMAGE",
+      "type": "IMAGE",
+      "linkIds": [
+       8
+      ],
+      "localized_name": "IMAGE",
+      "pos": [
+       -6145.049695722246,
+       1499.2619799128663
+      ]
+     },
+     {
+      "id": "f7240c19-5b80-406e-a8e2-9b12440ee2d6",
+      "name": "mask",
+      "type": "MASK",
+      "linkIds": [
+       11
+      ],
+      "pos": [
+       -6145.049695722246,
+       1519.2619799128663
+      ]
+     }
+    ],
+    "widgets": [],
+    "nodes": [
+     {
+      "id": 13,
+      "type": "RemoveBackground",
+      "pos": [
+       -6536.764823982709,
+       1444.9963409012412
+      ],
+      "size": [
+       302.25,
+       78
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+       "Node name for S&R": "RemoveBackground"
+      },
+      "inputs": [
+       {
+        "localized_name": "bg_removal_model",
+        "name": "bg_removal_model",
+        "type": "BACKGROUND_REMOVAL",
+        "link": 3
+       },
+       {
+        "localized_name": "image",
+        "name": "image",
+        "type": "IMAGE",
+        "link": 5
+       }
+      ],
+      "outputs": [
+       {
+        "localized_name": "mask",
+        "name": "mask",
+        "type": "MASK",
+        "links": [
+         4,
+         11
+        ]
+       }
+      ],
+      "widgets_values": [
+       1024
+      ],
+      "widgets_values_named": {
+       "resolution": 1024
+      }
+     },
+     {
+      "id": 14,
+      "type": "LoadBackgroundRemovalModel",
+      "pos": [
+       -6540.534070722246,
+       1302.223464635445
+      ],
+      "size": [
+       311.484375,
+       85.515625
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+       "Node name for S&R": "LoadBackgroundRemovalModel",
+       "models": [
+        {
+         "name": "birefnet.safetensors",
+         "url": "https://huggingface.co/Comfy-Org/BiRefNet/resolve/main/background_removal/birefnet.safetensors",
+         "directory": "background_removal"
+        }
+       ]
+      },
+      "inputs": [
+       {
+        "localized_name": "bg_removal_name",
+        "name": "bg_removal_name",
+        "type": "COMBO",
+        "widget": {
+         "name": "bg_removal_name"
+        },
+        "link": 12
+       }
+      ],
+      "outputs": [
+       {
+        "localized_name": "bg_model",
+        "name": "bg_model",
+        "type": "BACKGROUND_REMOVAL",
+        "links": [
+         3
+        ]
+       }
+      ],
+      "widgets_values": [
+       "birefnet.safetensors"
+      ],
+      "widgets_values_named": {
+       "bg_removal_name": "birefnet.safetensors"
+      }
+     },
+     {
+      "id": 15,
+      "type": "InvertMask",
+      "pos": [
+       -6532.446160529669,
+       1571.1111286839914
+      ],
+      "size": [
+       285.984375,
+       48
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+       "Node name for S&R": "InvertMask"
+      },
+      "inputs": [
+       {
+        "localized_name": "mask",
+        "name": "mask",
+        "type": "MASK",
+        "link": 4
+       }
+      ],
+      "outputs": [
+       {
+        "localized_name": "MASK",
+        "name": "MASK",
+        "type": "MASK",
+        "links": [
+         6
+        ]
+       }
+      ]
+     },
+     {
+      "id": 16,
+      "type": "JoinImageWithAlpha",
+      "pos": [
+       -6527.4370171636665,
+       1674.3004951902876
+      ],
+      "size": [
+       284.96875,
+       72
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+       "Node name for S&R": "JoinImageWithAlpha"
+      },
+      "inputs": [
+       {
+        "localized_name": "image",
+        "name": "image",
+        "type": "IMAGE",
+        "link": 7
+       },
+       {
+        "localized_name": "alpha",
+        "name": "alpha",
+        "type": "MASK",
+        "link": 6
+       }
+      ],
+      "outputs": [
+       {
+        "localized_name": "IMAGE",
+        "name": "IMAGE",
+        "type": "IMAGE",
+        "links": [
+         8
+        ]
+       }
+      ]
+     }
+    ],
+    "groups": [],
+    "links": [
+     {
+      "id": 4,
+      "origin_id": 13,
+      "origin_slot": 0,
+      "target_id": 15,
+      "target_slot": 0,
+      "type": "MASK"
+     },
+     {
+      "id": 6,
+      "origin_id": 15,
+      "origin_slot": 0,
+      "target_id": 16,
+      "target_slot": 1,
+      "type": "MASK"
+     },
+     {
+      "id": 8,
+      "origin_id": 16,
+      "origin_slot": 0,
+      "target_id": -20,
+      "target_slot": 0,
+      "type": "IMAGE"
+     },
+     {
+      "id": 11,
+      "origin_id": 13,
+      "origin_slot": 0,
+      "target_id": -20,
+      "target_slot": 1,
+      "type": "MASK"
+     },
+     {
+      "id": 3,
+      "origin_id": 14,
+      "origin_slot": 0,
+      "target_id": 13,
+      "target_slot": 0,
+      "type": "BACKGROUND_REMOVAL"
+     },
+     {
+      "id": 5,
+      "origin_id": -10,
+      "origin_slot": 0,
+      "target_id": 13,
+      "target_slot": 1,
+      "type": "IMAGE"
+     },
+     {
+      "id": 7,
+      "origin_id": -10,
+      "origin_slot": 0,
+      "target_id": 16,
+      "target_slot": 0,
+      "type": "IMAGE"
+     },
+     {
+      "id": 12,
+      "origin_id": -10,
+      "origin_slot": 1,
+      "target_id": 14,
+      "target_slot": 0,
+      "type": "COMBO"
+     }
+    ],
+    "extra": {}
+   },
+   {
+    "id": "1d74ebdb-3aaa-4d28-84fc-abf8b61daae2",
+    "version": 1,
+    "state": {
+     "lastGroupId": 37,
+     "lastNodeId": 477,
+     "lastLinkId": 731,
+     "lastRerouteId": 9
+    },
+    "revision": 0,
+    "config": {},
+    "name": "WeVisOne-VL Segment",
+    "inputNode": {
+     "id": -10,
+     "bounding": [
+      440,
+      60,
+      144.369140625,
+      188
+     ]
+    },
+    "outputNode": {
+     "id": -20,
+     "bounding": [
+      1530,
+      -30,
+      156.169921875,
+      168
+     ]
+    },
+    "inputs": [
+     {
+      "id": "41da9b7f-48ba-4b70-a2bf-e3f69ede4e25",
+      "name": "image",
+      "type": "IMAGE",
+      "linkIds": [
+       2,
+       39,
+       43
+      ],
+      "localized_name": "image",
+      "pos": [
+       560.369140625,
+       84
+      ]
+     },
+     {
+      "id": "5f5ec8cb-1ef6-42b5-b30b-4372c13bc26c",
+      "name": "bboxes",
+      "type": "BOUNDING_BOX",
+      "linkIds": [
+       26
+      ],
+      "pos": [
+       560.369140625,
+       104
+      ]
+     },
+     {
+      "id": "afac0e56-0c26-4fe5-8fed-213a4cdd2276",
+      "name": "task",
+      "type": "COMBO",
+      "linkIds": [
+       27
+      ],
+      "pos": [
+       560.369140625,
+       124
+      ]
+     },
+     {
+      "id": "054feb94-47c6-4423-9ea3-f74641388cd3",
+      "name": "query",
+      "type": "STRING",
+      "linkIds": [
+       28
+      ],
+      "pos": [
+       560.369140625,
+       144
+      ]
+     },
+     {
+      "id": "49adf9b1-9086-4122-863e-9d9973edba30",
+      "name": "individual_masks",
+      "type": "BOOLEAN",
+      "linkIds": [
+       29
+      ],
+      "pos": [
+       560.369140625,
+       164
+      ]
+     },
+     {
+      "id": "9cc14703-45c9-46b3-b8c4-dafb8fee92bc",
+      "name": "max_length",
+      "type": "INT",
+      "linkIds": [
+       30
+      ],
+      "pos": [
+       560.369140625,
+       184
+      ]
+     },
+     {
+      "id": "f3a6e151-1934-4465-87ee-2fe0c258c75d",
+      "name": "clip_name",
+      "type": "COMBO",
+      "linkIds": [
+       31
+      ],
+      "pos": [
+       560.369140625,
+       204
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "id": "0b4ff730-f70a-4f05-a729-1c15054857c0",
+      "name": "masks",
+      "type": "MASK",
+      "linkIds": [
+       709
+      ],
+      "localized_name": "masks",
+      "pos": [
+       1554,
+       -6
+      ]
+     },
+     {
+      "id": "335cb944-e410-4821-aed1-265083396471",
+      "name": "bboxes",
+      "type": "BOUNDING_BOX",
+      "linkIds": [
+       32
+      ],
+      "pos": [
+       1554,
+       14
+      ]
+     },
+     {
+      "id": "7f527adf-de95-40e6-a195-cf2f3aae2677",
+      "name": "points",
+      "type": "STRING",
+      "linkIds": [
+       33
+      ],
+      "pos": [
+       1554,
+       34
+      ]
+     },
+     {
+      "id": "1968209f-bb5a-4dae-912e-694eea2b8e85",
+      "name": "text",
+      "type": "STRING",
+      "linkIds": [
+       34
+      ],
+      "pos": [
+       1554,
+       54
+      ]
+     },
+     {
+      "id": "21db7756-19d8-4577-a75b-a1d6d25d7d66",
+      "name": "IMAGE",
+      "type": "IMAGE",
+      "linkIds": [
+       38
+      ],
+      "label": "foreground_image",
+      "pos": [
+       1554,
+       74
+      ]
+     },
+     {
+      "id": "5a722e81-f599-4c83-b966-4be78f583c06",
+      "name": "IMAGE_1",
+      "type": "IMAGE",
+      "linkIds": [
+       44
+      ],
+      "label": "background_image",
+      "pos": [
+       1554,
+       94
+      ]
+     }
+    ],
+    "widgets": [],
+    "nodes": [
+     {
+      "id": 11,
+      "type": "WeVisOneDetect",
+      "pos": [
+       740,
+       -30
+      ],
+      "size": [
+       430,
+       350
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "showAdvanced": true,
+      "properties": {
+       "Node name for S&R": "WeVisOneDetect"
+      },
+      "inputs": [
+       {
+        "localized_name": "clip",
+        "name": "clip",
+        "type": "CLIP",
+        "link": 1
+       },
+       {
+        "localized_name": "image",
+        "name": "image",
+        "type": "IMAGE",
+        "link": 2
+       },
+       {
+        "localized_name": "task",
+        "name": "task",
+        "type": "COMBO",
+        "widget": {
+         "name": "task"
+        },
+        "link": 27
+       },
+       {
+        "localized_name": "query",
+        "name": "query",
+        "type": "STRING",
+        "widget": {
+         "name": "query"
+        },
+        "link": 28
+       },
+       {
+        "localized_name": "individual_masks",
+        "name": "individual_masks",
+        "type": "BOOLEAN",
+        "widget": {
+         "name": "individual_masks"
+        },
+        "link": 29
+       },
+       {
+        "localized_name": "max_length",
+        "name": "max_length",
+        "type": "INT",
+        "widget": {
+         "name": "max_length"
+        },
+        "link": 30
+       },
+       {
+        "localized_name": "bboxes",
+        "name": "bboxes",
+        "shape": 7,
+        "type": "BOUNDING_BOX",
+        "link": 26
+       }
+      ],
+      "outputs": [
+       {
+        "localized_name": "masks",
+        "name": "masks",
+        "type": "MASK",
+        "slot_index": 0,
+        "links": [
+         37,
+         42,
+         709
+        ]
+       },
+       {
+        "localized_name": "bboxes",
+        "name": "bboxes",
+        "type": "BOUNDING_BOX",
+        "slot_index": 1,
+        "links": [
+         32
+        ]
+       },
+       {
+        "localized_name": "points",
+        "name": "points",
+        "type": "STRING",
+        "slot_index": 2,
+        "links": [
+         33
+        ]
+       },
+       {
+        "localized_name": "text",
+        "name": "text",
+        "type": "STRING",
+        "slot_index": 3,
+        "links": [
+         34
+        ]
+       }
+      ],
+      "widgets_values": [
+       "segmentation",
+       "human",
+       false,
+       4096
+      ],
+      "widgets_values_named": {
+       "task": "segmentation",
+       "query": "human",
+       "individual_masks": false,
+       "max_length": 4096
+      }
+     },
+     {
+      "id": 1,
+      "type": "CLIPLoader",
+      "pos": [
+       750,
+       390
+      ],
+      "size": [
+       420,
+       120
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+       "Node name for S&R": "CLIPLoader",
+       "models": [
+        {
+         "name": "wevisone_vl_2b_int8_convrot.safetensors",
+         "url": "https://huggingface.co/Comfy-Org/WeVisOne-VL/resolve/main/text_encoders/wevisone_vl_2b_int8_convrot.safetensors",
+         "directory": "text_encoders"
+        }
+       ]
+      },
+      "inputs": [
+       {
+        "localized_name": "clip_name",
+        "name": "clip_name",
+        "type": "COMBO",
+        "widget": {
+         "name": "clip_name"
+        },
+        "link": 31
+       }
+      ],
+      "outputs": [
+       {
+        "localized_name": "CLIP",
+        "name": "CLIP",
+        "type": "CLIP",
+        "slot_index": 0,
+        "links": [
+         1
+        ]
+       }
+      ],
+      "widgets_values": [
+       "wevisone_vl_2b_int8_convrot.safetensors",
+       "stable_diffusion",
+       "default"
+      ],
+      "widgets_values_named": {
+       "clip_name": "wevisone_vl_2b_int8_convrot.safetensors",
+       "type": "stable_diffusion",
+       "device": "default"
+      }
+     },
+     {
+      "id": 37,
+      "type": "InvertMask",
+      "pos": [
+       1220,
+       130
+      ],
+      "size": [
+       180,
+       30
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+       "Node name for S&R": "InvertMask"
+      },
+      "inputs": [
+       {
+        "localized_name": "mask",
+        "name": "mask",
+        "type": "MASK",
+        "link": 37
+       }
+      ],
+      "outputs": [
+       {
+        "localized_name": "MASK",
+        "name": "MASK",
+        "type": "MASK",
+        "slot_index": 0,
+        "links": [
+         36
+        ]
+       }
+      ]
+     },
+     {
+      "id": 38,
+      "type": "JoinImageWithAlpha",
+      "pos": [
+       1220,
+       210
+      ],
+      "size": [
+       200,
+       50
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+       "Node name for S&R": "JoinImageWithAlpha"
+      },
+      "inputs": [
+       {
+        "localized_name": "image",
+        "name": "image",
+        "type": "IMAGE",
+        "link": 39
+       },
+       {
+        "localized_name": "alpha",
+        "name": "alpha",
+        "type": "MASK",
+        "link": 36
+       }
+      ],
+      "outputs": [
+       {
+        "localized_name": "IMAGE",
+        "name": "IMAGE",
+        "type": "IMAGE",
+        "slot_index": 0,
+        "links": [
+         38
+        ]
+       }
+      ]
+     },
+     {
+      "id": 39,
+      "type": "JoinImageWithAlpha",
+      "pos": [
+       1220,
+       320
+      ],
+      "size": [
+       200,
+       50
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+       "Node name for S&R": "JoinImageWithAlpha"
+      },
+      "inputs": [
+       {
+        "localized_name": "image",
+        "name": "image",
+        "type": "IMAGE",
+        "link": 43
+       },
+       {
+        "localized_name": "alpha",
+        "name": "alpha",
+        "type": "MASK",
+        "link": 42
+       }
+      ],
+      "outputs": [
+       {
+        "localized_name": "IMAGE",
+        "name": "IMAGE",
+        "type": "IMAGE",
+        "slot_index": 0,
+        "links": [
+         44
+        ]
+       }
+      ]
+     }
+    ],
+    "groups": [],
+    "links": [
+     {
+      "id": 1,
+      "origin_id": 1,
+      "origin_slot": 0,
+      "target_id": 11,
+      "target_slot": 0,
+      "type": "CLIP"
+     },
+     {
+      "id": 709,
+      "origin_id": 11,
+      "origin_slot": 0,
+      "target_id": -20,
+      "target_slot": 0,
+      "type": "MASK"
+     },
+     {
+      "id": 32,
+      "origin_id": 11,
+      "origin_slot": 1,
+      "target_id": -20,
+      "target_slot": 1,
+      "type": "BOUNDING_BOX"
+     },
+     {
+      "id": 33,
+      "origin_id": 11,
+      "origin_slot": 2,
+      "target_id": -20,
+      "target_slot": 2,
+      "type": "STRING"
+     },
+     {
+      "id": 34,
+      "origin_id": 11,
+      "origin_slot": 3,
+      "target_id": -20,
+      "target_slot": 3,
+      "type": "STRING"
+     },
+     {
+      "id": 36,
+      "origin_id": 37,
+      "origin_slot": 0,
+      "target_id": 38,
+      "target_slot": 1,
+      "type": "MASK"
+     },
+     {
+      "id": 37,
+      "origin_id": 11,
+      "origin_slot": 0,
+      "target_id": 37,
+      "target_slot": 0,
+      "type": "MASK"
+     },
+     {
+      "id": 38,
+      "origin_id": 38,
+      "origin_slot": 0,
+      "target_id": -20,
+      "target_slot": 4,
+      "type": "IMAGE"
+     },
+     {
+      "id": 42,
+      "origin_id": 11,
+      "origin_slot": 0,
+      "target_id": 39,
+      "target_slot": 1,
+      "type": "MASK"
+     },
+     {
+      "id": 44,
+      "origin_id": 39,
+      "origin_slot": 0,
+      "target_id": -20,
+      "target_slot": 5,
+      "type": "IMAGE"
+     },
+     {
+      "id": 2,
+      "origin_id": -10,
+      "origin_slot": 0,
+      "target_id": 11,
+      "target_slot": 1,
+      "type": "IMAGE"
+     },
+     {
+      "id": 39,
+      "origin_id": -10,
+      "origin_slot": 0,
+      "target_id": 38,
+      "target_slot": 0,
+      "type": "IMAGE"
+     },
+     {
+      "id": 43,
+      "origin_id": -10,
+      "origin_slot": 0,
+      "target_id": 39,
+      "target_slot": 0,
+      "type": "IMAGE"
+     },
+     {
+      "id": 26,
+      "origin_id": -10,
+      "origin_slot": 1,
+      "target_id": 11,
+      "target_slot": 6,
+      "type": "BOUNDING_BOX"
+     },
+     {
+      "id": 27,
+      "origin_id": -10,
+      "origin_slot": 2,
+      "target_id": 11,
+      "target_slot": 2,
+      "type": "COMBO"
+     },
+     {
+      "id": 28,
+      "origin_id": -10,
+      "origin_slot": 3,
+      "target_id": 11,
+      "target_slot": 3,
+      "type": "STRING"
+     },
+     {
+      "id": 29,
+      "origin_id": -10,
+      "origin_slot": 4,
+      "target_id": 11,
+      "target_slot": 4,
+      "type": "BOOLEAN"
+     },
+     {
+      "id": 30,
+      "origin_id": -10,
+      "origin_slot": 5,
+      "target_id": 11,
+      "target_slot": 5,
+      "type": "INT"
+     },
+     {
+      "id": 31,
+      "origin_id": -10,
+      "origin_slot": 6,
+      "target_id": 1,
+      "target_slot": 0,
+      "type": "COMBO"
+     }
+    ],
+    "extra": {}
+   },
+   {
+    "id": "bc1c967a-7f6a-4be9-a372-dad16e4f28e3",
+    "version": 1,
+    "state": {
+     "lastGroupId": 37,
+     "lastNodeId": 477,
+     "lastLinkId": 731,
+     "lastRerouteId": 9
+    },
+    "revision": 0,
+    "config": {},
+    "name": "Image Edit (Qwen Image 2.1)",
+    "inputNode": {
+     "id": -10,
+     "bounding": [
+      -650,
+      490,
+      143.044921875,
+      568
+     ]
+    },
+    "outputNode": {
+     "id": -20,
+     "bounding": [
+      1960,
+      640,
+      128,
+      68
+     ]
+    },
+    "inputs": [
+     {
+      "id": "6bbe4c8a-0ce9-4576-9468-697a165b98b4",
+      "name": "images.image_1",
+      "type": "IMAGE",
+      "linkIds": [
+       710
+      ],
+      "label": "image_1",
+      "pos": [
+       -530.955078125,
+       794
+      ]
+     },
+     {
+      "id": "5e9080e7-bbd0-4363-9e25-aaa201f9ff01",
+      "name": "images.image_2",
+      "type": "IMAGE",
+      "linkIds": [
+       711
+      ],
+      "label": "image_2",
+      "pos": [
+       -530.955078125,
+       814
+      ]
+     },
+     {
+      "id": "29bd6732-17d4-4ca7-aa9f-dc118c6c008a",
+      "name": "images.image_3",
+      "type": "IMAGE",
+      "linkIds": [
+       712
+      ],
+      "label": "image_3",
+      "pos": [
+       -530.955078125,
+       834
+      ]
+     },
+     {
+      "id": "c0899e22-8834-4c49-b0ec-5d2e1c9a4f9d",
+      "name": "images.image_4",
+      "type": "IMAGE",
+      "linkIds": [
+       713
+      ],
+      "label": "image_4",
+      "pos": [
+       -530.955078125,
+       854
+      ]
+     },
+     {
+      "id": "f4bb2fe2-583b-429d-83dc-0af6d4d3fdf8",
+      "name": "images.image_5_1",
+      "type": "IMAGE",
+      "linkIds": [
+       714
+      ],
+      "label": "image_5",
+      "pos": [
+       -530.955078125,
+       874
+      ]
+     },
+     {
+      "id": "4dc8dcc5-da5f-4dd4-82f4-479dabed8567",
+      "name": "images.image_6",
+      "type": "IMAGE",
+      "linkIds": [
+       715
+      ],
+      "label": "image_6",
+      "pos": [
+       -530.955078125,
+       894
+      ]
+     },
+     {
+      "id": "58ac7e94-91ff-4992-9022-fd67902782eb",
+      "name": "images.image_7",
+      "type": "IMAGE",
+      "linkIds": [
+       716
+      ],
+      "label": "image_7",
+      "pos": [
+       -530.955078125,
+       914
+      ]
+     },
+     {
+      "id": "b736a3f9-62a7-4b77-ad2b-9ed40a482949",
+      "name": "images.image_8",
+      "type": "IMAGE",
+      "linkIds": [
+       717
+      ],
+      "label": "image_8",
+      "pos": [
+       -530.955078125,
+       934
+      ]
+     },
+     {
+      "id": "79883453-5e79-4003-a7ef-8d9156cffcc4",
+      "name": "images.image_9",
+      "type": "IMAGE",
+      "linkIds": [
+       718
+      ],
+      "label": "image_9",
+      "pos": [
+       -530.955078125,
+       954
+      ]
+     },
+     {
+      "id": "68c8b3fa-d3fd-4281-82ba-09030a9918dc",
+      "name": "images.image_10",
+      "type": "IMAGE",
+      "linkIds": [
+       719
+      ],
+      "label": "image_10",
+      "pos": [
+       -530.955078125,
+       974
+      ]
+     },
+     {
+      "id": "1f3911c3-71b5-45b7-9a0e-4ac7285069dc",
+      "name": "resolution",
+      "type": "INT",
+      "linkIds": [
+       725
+      ],
+      "pos": [
+       -530.955078125,
+       514
+      ]
+     },
+     {
+      "id": "6a73de3b-f4cd-43a4-9076-76648c6902f0",
+      "name": "prompt",
+      "type": "STRING",
+      "linkIds": [
+       726
+      ],
+      "localized_name": "prompt",
+      "label": "positive_prompt",
+      "pos": [
+       -530.955078125,
+       534
+      ]
+     },
+     {
+      "id": "d4c1377f-7fbc-4519-b83c-9a3b9c2de104",
+      "name": "negative_prompt",
+      "type": "STRING",
+      "linkIds": [
+       727
+      ],
+      "pos": [
+       -530.955078125,
+       554
+      ]
+     },
+     {
+      "id": "420ee896-17c3-4e07-95fc-0ff309a6b836",
+      "name": "cfg",
+      "type": "FLOAT",
+      "linkIds": [
+       658
+      ],
+      "pos": [
+       -530.955078125,
+       574
+      ]
+     },
+     {
+      "id": "349c3f72-ba7a-4277-84ff-8029faa16019",
+      "name": "steps",
+      "type": "INT",
+      "linkIds": [
+       659
+      ],
+      "label": "steps",
+      "pos": [
+       -530.955078125,
+       594
+      ]
+     },
+     {
+      "id": "60df426d-f8ab-4ce2-8c82-42dc7cbf19d0",
+      "name": "switch",
+      "type": "BOOLEAN",
+      "linkIds": [
+       703
+      ],
+      "label": "custom_size",
+      "pos": [
+       -530.955078125,
+       614
+      ]
+     },
+     {
+      "id": "91c96cf8-057b-4da2-b71e-305541a3527e",
+      "name": "width",
+      "type": "INT",
+      "linkIds": [
+       660
+      ],
+      "localized_name": "width",
+      "pos": [
+       -530.955078125,
+       634
+      ]
+     },
+     {
+      "id": "661cc520-6bd0-4925-90ec-cecaa188b57d",
+      "name": "height",
+      "type": "INT",
+      "linkIds": [
+       661
+      ],
+      "localized_name": "height",
+      "pos": [
+       -530.955078125,
+       654
+      ]
+     },
+     {
+      "id": "9f0e91b8-5a4a-4f5a-a2a4-4ddc180df0fd",
+      "name": "scheduler",
+      "type": "COMBO",
+      "linkIds": [
+       662
+      ],
+      "label": "sampler",
+      "pos": [
+       -530.955078125,
+       674
+      ]
+     },
+     {
+      "id": "4710583f-3cb0-4091-87ab-dadd8a2e657c",
+      "name": "scheduler_1",
+      "type": "COMBO",
+      "linkIds": [
+       668
+      ],
+      "label": "scheduler",
+      "pos": [
+       -530.955078125,
+       694
+      ]
+     },
+     {
+      "id": "977ce57d-3764-491c-8d2d-543754cfbaf1",
+      "name": "seed",
+      "type": "INT",
+      "linkIds": [
+       667
+      ],
+      "pos": [
+       -530.955078125,
+       714
+      ]
+     },
+     {
+      "id": "143494fb-a40e-423f-be3b-ecc808b408b0",
+      "name": "unet_name",
+      "type": "COMBO",
+      "linkIds": [
+       663
+      ],
+      "pos": [
+       -530.955078125,
+       734
+      ]
+     },
+     {
+      "id": "d8528289-e121-45ed-9c31-e6370ce4ba5e",
+      "name": "clip_name",
+      "type": "COMBO",
+      "linkIds": [
+       664
+      ],
+      "pos": [
+       -530.955078125,
+       754
+      ]
+     },
+     {
+      "id": "f03d1fb0-d592-4997-b55e-e7a2549c36e5",
+      "name": "vae_name",
+      "type": "COMBO",
+      "linkIds": [
+       665
+      ],
+      "pos": [
+       -530.955078125,
+       774
+      ]
+     },
+     {
+      "id": "85d6645d-c5e3-4237-8d10-9d78963ae6c1",
+      "name": "device",
+      "type": "COMBO",
+      "linkIds": [
+       730
+      ],
+      "label": "cache_device",
+      "pos": [
+       -530.955078125,
+       994
+      ]
+     },
+     {
+      "id": "1f73bfc8-cc0a-4540-837f-7c0bd67cc0d5",
+      "name": "dtype",
+      "type": "COMBO",
+      "linkIds": [
+       731
+      ],
+      "pos": [
+       -530.955078125,
+       1014
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "id": "f6f3effc-0961-4c17-b52c-a77c16ca6aa4",
+      "name": "IMAGE",
+      "type": "IMAGE",
+      "linkIds": [
+       650
+      ],
+      "localized_name": "IMAGE",
+      "pos": [
+       1984,
+       664
+      ]
+     }
+    ],
+    "widgets": [],
+    "nodes": [
+     {
+      "id": 451,
+      "type": "UNETLoader",
+      "pos": [
+       -190,
+       410
+      ],
+      "size": [
+       510,
+       90
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+       "Node name for S&R": "UNETLoader",
+       "models": [
+        {
+         "name": "qwen_image_2.1_int8_convrot.safetensors",
+         "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/diffusion_models/qwen_image_2.1_int8_convrot.safetensors",
+         "directory": "diffusion_models"
+        }
+       ]
+      },
+      "inputs": [
+       {
+        "localized_name": "unet_name",
+        "name": "unet_name",
+        "type": "COMBO",
+        "widget": {
+         "name": "unet_name"
+        },
+        "link": 663
+       }
+      ],
+      "outputs": [
+       {
+        "localized_name": "MODEL",
+        "name": "MODEL",
+        "type": "MODEL",
+        "links": [
+         688
+        ]
+       }
+      ],
+      "widgets_values": [
+       "qwen_image_2.1_int8_convrot.safetensors",
+       "default"
+      ],
+      "widgets_values_named": {
+       "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+       "weight_dtype": "default"
+      }
+     },
+     {
+      "id": 453,
+      "type": "CLIPLoader",
+      "pos": [
+       -190,
+       570
+      ],
+      "size": [
+       510,
+       120
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+       "Node name for S&R": "CLIPLoader",
+       "models": [
+        {
+         "name": "qwen3vl_8b_int8_convrot.safetensors",
+         "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/text_encoders/qwen3vl_8b_int8_convrot.safetensors",
+         "directory": "text_encoders"
+        }
+       ]
+      },
+      "inputs": [
+       {
+        "localized_name": "clip_name",
+        "name": "clip_name",
+        "type": "COMBO",
+        "widget": {
+         "name": "clip_name"
+        },
+        "link": 664
+       }
+      ],
+      "outputs": [
+       {
+        "localized_name": "CLIP",
+        "name": "CLIP",
+        "type": "CLIP",
+        "links": [
+         721
+        ]
+       }
+      ],
+      "widgets_values": [
+       "qwen3vl_8b_int8_convrot.safetensors",
+       "qwen_image",
+       "default"
+      ],
+      "widgets_values_named": {
+       "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+       "type": "qwen_image",
+       "device": "default"
+      }
+     },
+     {
+      "id": 454,
+      "type": "VAELoader",
+      "pos": [
+       -190,
+       770
+      ],
+      "size": [
+       510,
+       70
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+       "Node name for S&R": "VAELoader",
+       "models": [
+        {
+         "name": "qwen_image_2.1_vae_bf16.safetensors",
+         "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/vae/qwen_image_2.1_vae_bf16.safetensors",
+         "directory": "vae"
+        }
+       ]
+      },
+      "inputs": [
+       {
+        "localized_name": "vae_name",
+        "name": "vae_name",
+        "type": "COMBO",
+        "widget": {
+         "name": "vae_name"
+        },
+        "link": 665
+       }
+      ],
+      "outputs": [
+       {
+        "localized_name": "VAE",
+        "name": "VAE",
+        "type": "VAE",
+        "links": [
+         649,
+         720
+        ]
+       }
+      ],
+      "widgets_values": [
+       "qwen_image_2.1_vae_bf16.safetensors"
+      ],
+      "widgets_values_named": {
+       "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+      }
+     },
+     {
+      "id": 456,
+      "type": "EmptyLatentImage",
+      "pos": [
+       -70,
+       1010
+      ],
+      "size": [
+       300,
+       120
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+       "Node name for S&R": "EmptyLatentImage"
+      },
+      "inputs": [
+       {
+        "localized_name": "width",
+        "name": "width",
+        "type": "INT",
+        "widget": {
+         "name": "width"
+        },
+        "link": 660
+       },
+       {
+        "localized_name": "height",
+        "name": "height",
+        "type": "INT",
+        "widget": {
+         "name": "height"
+        },
+        "link": 661
+       }
+      ],
+      "outputs": [
+       {
+        "localized_name": "LATENT",
+        "name": "LATENT",
+        "type": "LATENT",
+        "links": [
+         684
+        ]
+       }
+      ],
+      "widgets_values": [
+       1024,
+       1024,
+       1
+      ],
+      "widgets_values_named": {
+       "width": 1024,
+       "height": 1024,
+       "batch_size": 1
+      }
+     },
+     {
+      "id": 457,
+      "type": "VAEDecode",
+      "pos": [
+       1620,
+       660
+      ],
+      "size": [
+       230,
+       60
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+       "Node name for S&R": "VAEDecode"
+      },
+      "inputs": [
+       {
+        "localized_name": "samples",
+        "name": "samples",
+        "type": "LATENT",
+        "link": 651
+       },
+       {
+        "localized_name": "vae",
+        "name": "vae",
+        "type": "VAE",
+        "link": 649
+       }
+      ],
+      "outputs": [
+       {
+        "localized_name": "IMAGE",
+        "name": "IMAGE",
+        "type": "IMAGE",
+        "links": [
+         650
+        ]
+       }
+      ]
+     },
+     {
+      "id": 458,
+      "type": "KSampler",
+      "pos": [
+       1180,
+       640
+      ],
+      "size": [
+       270,
+       270
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {
+       "Node name for S&R": "KSampler"
+      },
+      "inputs": [
+       {
+        "localized_name": "model",
+        "name": "model",
+        "type": "MODEL",
+        "link": 689
+       },
+       {
+        "localized_name": "seed",
+        "name": "seed",
+        "type": "INT",
+        "widget": {
+         "name": "seed"
+        },
+        "link": 667
+       },
+       {
+        "localized_name": "steps",
+        "name": "steps",
+        "type": "INT",
+        "widget": {
+         "name": "steps"
+        },
+        "link": 659
+       },
+       {
+        "localized_name": "cfg",
+        "name": "cfg",
+        "type": "FLOAT",
+        "widget": {
+         "name": "cfg"
+        },
+        "link": 658
+       },
+       {
+        "localized_name": "sampler_name",
+        "name": "sampler_name",
+        "type": "COMBO",
+        "widget": {
+         "name": "sampler_name"
+        },
+        "link": 662
+       },
+       {
+        "localized_name": "scheduler",
+        "name": "scheduler",
+        "type": "COMBO",
+        "widget": {
+         "name": "scheduler"
+        },
+        "link": 668
+       },
+       {
+        "localized_name": "positive",
+        "name": "positive",
+        "type": "CONDITIONING",
+        "link": 722
+       },
+       {
+        "localized_name": "negative",
+        "name": "negative",
+        "type": "CONDITIONING",
+        "link": 723
+       },
+       {
+        "localized_name": "latent_image",
+        "name": "latent_image",
+        "type": "LATENT",
+        "link": 682
+       }
+      ],
+      "outputs": [
+       {
+        "localized_name": "LATENT",
+        "name": "LATENT",
+        "type": "LATENT",
+        "links": [
+         651
+        ]
+       }
+      ],
+      "widgets_values": [
+       0,
+       "fixed",
+       25,
+       1,
+       "euler",
+       "simple",
+       1
+      ],
+      "widgets_values_named": {
+       "seed": 0,
+       "control_after_generate": "fixed",
+       "steps": 25,
+       "cfg": 1,
+       "sampler_name": "euler",
+       "scheduler": "simple",
+       "denoise": 1
+      }
+     },
+     {
+      "id": 468,
+      "type": "ComfySwitchNode",
+      "pos": [
+       570,
+       1040
+      ],
+      "size": [
+       270,
+       80
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "properties": {
+       "Node name for S&R": "ComfySwitchNode"
+      },
+      "inputs": [
+       {
+        "localized_name": "switch",
+        "name": "switch",
+        "type": "BOOLEAN",
+        "widget": {
+         "name": "switch"
+        },
+        "link": 703
+       },
+       {
+        "localized_name": "on_false",
+        "name": "on_false",
+        "shape": 7,
+        "type": "LATENT",
+        "link": 724
+       },
+       {
+        "localized_name": "on_true",
+        "name": "on_true",
+        "shape": 7,
+        "type": "LATENT",
+        "link": 684
+       }
+      ],
+      "outputs": [
+       {
+        "localized_name": "output",
+        "name": "output",
+        "type": "LATENT",
+        "links": [
+         682
+        ]
+       }
+      ],
+      "widgets_values": [
+       false
+      ],
+      "widgets_values_named": {
+       "switch": false
+      }
+     },
+     {
+      "id": 469,
+      "type": "QwenImage21Cache",
+      "pos": [
+       1180,
+       460
+      ],
+      "size": [
+       270,
+       90
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "properties": {
+       "Node name for S&R": "QwenImage21Cache"
+      },
+      "inputs": [
+       {
+        "localized_name": "model",
+        "name": "model",
+        "type": "MODEL",
+        "link": 688
+       },
+       {
+        "localized_name": "device",
+        "name": "device",
+        "type": "COMBO",
+        "widget": {
+         "name": "device"
+        },
+        "link": 730
+       },
+       {
+        "localized_name": "dtype",
+        "name": "dtype",
+        "type": "COMBO",
+        "widget": {
+         "name": "dtype"
+        },
+        "link": 731
+       }
+      ],
+      "outputs": [
+       {
+        "localized_name": "MODEL",
+        "name": "MODEL",
+        "type": "MODEL",
+        "links": [
+         689
+        ]
+       }
+      ],
+      "widgets_values": [
+       "auto",
+       "default"
+      ],
+      "widgets_values_named": {
+       "device": "auto",
+       "dtype": "default"
+      }
+     },
+     {
+      "id": 474,
+      "type": "TextEncodeQwenImage21",
+      "pos": [
+       500,
+       430
+      ],
+      "size": [
+       460,
+       446
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "properties": {
+       "Node name for S&R": "TextEncodeQwenImage21"
+      },
+      "inputs": [
+       {
+        "localized_name": "clip",
+        "name": "clip",
+        "type": "CLIP",
+        "link": 721
+       },
+       {
+        "localized_name": "prompt",
+        "name": "prompt",
+        "type": "STRING",
+        "widget": {
+         "name": "prompt"
+        },
+        "link": 726
+       },
+       {
+        "localized_name": "negative_prompt",
+        "name": "negative_prompt",
+        "type": "STRING",
+        "widget": {
+         "name": "negative_prompt"
+        },
+        "link": 727
+       },
+       {
+        "localized_name": "resolution",
+        "name": "resolution",
+        "type": "INT",
+        "widget": {
+         "name": "resolution"
+        },
+        "link": 725
+       },
+       {
+        "name": "images",
+        "type": "COMFY_AUTOGROW_V3",
+        "link": null
+       },
+       {
+        "localized_name": "image_1",
+        "name": "images.image_1",
+        "shape": 7,
+        "type": "IMAGE",
+        "link": 710
+       },
+       {
+        "localized_name": "vae",
+        "name": "vae",
+        "shape": 7,
+        "type": "VAE",
+        "link": 720
+       },
+       {
+        "localized_name": "image_2",
+        "name": "images.image_2",
+        "shape": 7,
+        "type": "IMAGE",
+        "link": 711
+       },
+       {
+        "localized_name": "image_3",
+        "name": "images.image_3",
+        "shape": 7,
+        "type": "IMAGE",
+        "link": 712
+       },
+       {
+        "localized_name": "image_4",
+        "name": "images.image_4",
+        "shape": 7,
+        "type": "IMAGE",
+        "link": 713
+       },
+       {
+        "localized_name": "image_5",
+        "name": "images.image_5",
+        "shape": 7,
+        "type": "IMAGE",
+        "link": 714
+       },
+       {
+        "localized_name": "image_6",
+        "name": "images.image_6",
+        "shape": 7,
+        "type": "IMAGE",
+        "link": 715
+       },
+       {
+        "localized_name": "image_7",
+        "name": "images.image_7",
+        "shape": 7,
+        "type": "IMAGE",
+        "link": 716
+       },
+       {
+        "localized_name": "image_8",
+        "name": "images.image_8",
+        "shape": 7,
+        "type": "IMAGE",
+        "link": 717
+       },
+       {
+        "localized_name": "image_9",
+        "name": "images.image_9",
+        "shape": 7,
+        "type": "IMAGE",
+        "link": 718
+       },
+       {
+        "localized_name": "image_10",
+        "name": "images.image_10",
+        "shape": 7,
+        "type": "IMAGE",
+        "link": 719
+       },
+       {
+        "localized_name": "image_11",
+        "name": "images.image_11",
+        "shape": 7,
+        "type": "IMAGE",
+        "link": null
+       }
+      ],
+      "outputs": [
+       {
+        "localized_name": "positive",
+        "name": "positive",
+        "type": "CONDITIONING",
+        "links": [
+         722
+        ]
+       },
+       {
+        "localized_name": "negative",
+        "name": "negative",
+        "type": "CONDITIONING",
+        "links": [
+         723
+        ]
+       },
+       {
+        "localized_name": "latent",
+        "name": "latent",
+        "type": "LATENT",
+        "links": [
+         724
+        ]
+       }
+      ],
+      "widgets_values": [
+       "",
+       "",
+       1024
+      ],
+      "widgets_values_named": {
+       "prompt": "",
+       "negative_prompt": "",
+       "resolution": 1024
+      }
+     }
+    ],
+    "groups": [
+     {
+      "id": 34,
+      "title": "Models",
+      "bounding": [
+       -200,
+       300,
+       530,
+       590
+      ],
+      "color": "#3f789e",
+      "flags": {}
+     },
+     {
+      "id": 35,
+      "title": "Image Size",
+      "bounding": [
+       -200,
+       920,
+       530,
+       250
+      ],
+      "color": "#3f789e",
+      "flags": {}
+     },
+     {
+      "id": 36,
+      "title": "Conditioning",
+      "bounding": [
+       360,
+       300,
+       700,
+       860
+      ],
+      "color": "#3f789e",
+      "flags": {}
+     },
+     {
+      "id": 37,
+      "title": "Sampling",
+      "bounding": [
+       1090,
+       300,
+       470,
+       860
+      ],
+      "color": "#3f789e",
+      "flags": {}
+     }
+    ],
+    "links": [
+     {
+      "id": 649,
+      "origin_id": 454,
+      "origin_slot": 0,
+      "target_id": 457,
+      "target_slot": 1,
+      "type": "VAE"
+     },
+     {
+      "id": 650,
+      "origin_id": 457,
+      "origin_slot": 0,
+      "target_id": -20,
+      "target_slot": 0,
+      "type": "IMAGE"
+     },
+     {
+      "id": 651,
+      "origin_id": 458,
+      "origin_slot": 0,
+      "target_id": 457,
+      "target_slot": 0,
+      "type": "LATENT"
+     },
+     {
+      "id": 688,
+      "origin_id": 451,
+      "origin_slot": 0,
+      "target_id": 469,
+      "target_slot": 0,
+      "type": "MODEL"
+     },
+     {
+      "id": 689,
+      "origin_id": 469,
+      "origin_slot": 0,
+      "target_id": 458,
+      "target_slot": 0,
+      "type": "MODEL"
+     },
+     {
+      "id": 722,
+      "origin_id": 474,
+      "origin_slot": 0,
+      "target_id": 458,
+      "target_slot": 6,
+      "type": "CONDITIONING"
+     },
+     {
+      "id": 723,
+      "origin_id": 474,
+      "origin_slot": 1,
+      "target_id": 458,
+      "target_slot": 7,
+      "type": "CONDITIONING"
+     },
+     {
+      "id": 682,
+      "origin_id": 468,
+      "origin_slot": 0,
+      "target_id": 458,
+      "target_slot": 8,
+      "type": "LATENT"
+     },
+     {
+      "id": 724,
+      "origin_id": 474,
+      "origin_slot": 2,
+      "target_id": 468,
+      "target_slot": 1,
+      "type": "LATENT"
+     },
+     {
+      "id": 684,
+      "origin_id": 456,
+      "origin_slot": 0,
+      "target_id": 468,
+      "target_slot": 2,
+      "type": "LATENT"
+     },
+     {
+      "id": 721,
+      "origin_id": 453,
+      "origin_slot": 0,
+      "target_id": 474,
+      "target_slot": 0,
+      "type": "CLIP"
+     },
+     {
+      "id": 720,
+      "origin_id": 454,
+      "origin_slot": 0,
+      "target_id": 474,
+      "target_slot": 6,
+      "type": "VAE"
+     },
+     {
+      "id": 710,
+      "origin_id": -10,
+      "origin_slot": 0,
+      "target_id": 474,
+      "target_slot": 5,
+      "type": "IMAGE"
+     },
+     {
+      "id": 711,
+      "origin_id": -10,
+      "origin_slot": 1,
+      "target_id": 474,
+      "target_slot": 7,
+      "type": "IMAGE"
+     },
+     {
+      "id": 712,
+      "origin_id": -10,
+      "origin_slot": 2,
+      "target_id": 474,
+      "target_slot": 8,
+      "type": "IMAGE"
+     },
+     {
+      "id": 713,
+      "origin_id": -10,
+      "origin_slot": 3,
+      "target_id": 474,
+      "target_slot": 9,
+      "type": "IMAGE"
+     },
+     {
+      "id": 714,
+      "origin_id": -10,
+      "origin_slot": 4,
+      "target_id": 474,
+      "target_slot": 10,
+      "type": "IMAGE"
+     },
+     {
+      "id": 715,
+      "origin_id": -10,
+      "origin_slot": 5,
+      "target_id": 474,
+      "target_slot": 11,
+      "type": "IMAGE"
+     },
+     {
+      "id": 716,
+      "origin_id": -10,
+      "origin_slot": 6,
+      "target_id": 474,
+      "target_slot": 12,
+      "type": "IMAGE"
+     },
+     {
+      "id": 717,
+      "origin_id": -10,
+      "origin_slot": 7,
+      "target_id": 474,
+      "target_slot": 13,
+      "type": "IMAGE"
+     },
+     {
+      "id": 718,
+      "origin_id": -10,
+      "origin_slot": 8,
+      "target_id": 474,
+      "target_slot": 14,
+      "type": "IMAGE"
+     },
+     {
+      "id": 719,
+      "origin_id": -10,
+      "origin_slot": 9,
+      "target_id": 474,
+      "target_slot": 15,
+      "type": "IMAGE"
+     },
+     {
+      "id": 725,
+      "origin_id": -10,
+      "origin_slot": 10,
+      "target_id": 474,
+      "target_slot": 3,
+      "type": "INT"
+     },
+     {
+      "id": 726,
+      "origin_id": -10,
+      "origin_slot": 11,
+      "target_id": 474,
+      "target_slot": 1,
+      "type": "STRING"
+     },
+     {
+      "id": 727,
+      "origin_id": -10,
+      "origin_slot": 12,
+      "target_id": 474,
+      "target_slot": 2,
+      "type": "STRING"
+     },
+     {
+      "id": 658,
+      "origin_id": -10,
+      "origin_slot": 13,
+      "target_id": 458,
+      "target_slot": 3,
+      "type": "FLOAT"
+     },
+     {
+      "id": 659,
+      "origin_id": -10,
+      "origin_slot": 14,
+      "target_id": 458,
+      "target_slot": 2,
+      "type": "INT"
+     },
+     {
+      "id": 703,
+      "origin_id": -10,
+      "origin_slot": 15,
+      "target_id": 468,
+      "target_slot": 0,
+      "type": "BOOLEAN"
+     },
+     {
+      "id": 660,
+      "origin_id": -10,
+      "origin_slot": 16,
+      "target_id": 456,
+      "target_slot": 0,
+      "type": "INT"
+     },
+     {
+      "id": 661,
+      "origin_id": -10,
+      "origin_slot": 17,
+      "target_id": 456,
+      "target_slot": 1,
+      "type": "INT"
+     },
+     {
+      "id": 662,
+      "origin_id": -10,
+      "origin_slot": 18,
+      "target_id": 458,
+      "target_slot": 4,
+      "type": "COMBO"
+     },
+     {
+      "id": 668,
+      "origin_id": -10,
+      "origin_slot": 19,
+      "target_id": 458,
+      "target_slot": 5,
+      "type": "COMBO"
+     },
+     {
+      "id": 667,
+      "origin_id": -10,
+      "origin_slot": 20,
+      "target_id": 458,
+      "target_slot": 1,
+      "type": "INT"
+     },
+     {
+      "id": 663,
+      "origin_id": -10,
+      "origin_slot": 21,
+      "target_id": 451,
+      "target_slot": 0,
+      "type": "COMBO"
+     },
+     {
+      "id": 664,
+      "origin_id": -10,
+      "origin_slot": 22,
+      "target_id": 453,
+      "target_slot": 0,
+      "type": "COMBO"
+     },
+     {
+      "id": 665,
+      "origin_id": -10,
+      "origin_slot": 23,
+      "target_id": 454,
+      "target_slot": 0,
+      "type": "COMBO"
+     },
+     {
+      "id": 730,
+      "origin_id": -10,
+      "origin_slot": 24,
+      "target_id": 469,
+      "target_slot": 1,
+      "type": "COMBO"
+     },
+     {
+      "id": 731,
+      "origin_id": -10,
+      "origin_slot": 25,
+      "target_id": 469,
+      "target_slot": 2,
+      "type": "COMBO"
+     }
+    ],
+    "extra": {}
+   }
+  ]
+ },
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.9893471941353786,
+   "offset": [
+    325.18141251397407,
+    660.9690759053032
+   ]
+  },
+  "frontendVersion": "1.61.13"
+ },
+ "version": 0.4
+}

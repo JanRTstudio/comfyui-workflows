@@ -1,6 +1,6 @@
 # Video background removal in ComfyUI: frame by frame, and MatAnyone 2
 
-The workflow from the JanRT Studio video ([watch on YouTube](YOUTUBE_LINK)), set up as the video's live demo: two groups, with a how-to note above them.
+The workflow from the JanRT Studio video ([watch on YouTube](https://youtu.be/g8_SOPXHTng)), set up as the video's live demo: two groups, with a how-to note above them.
 
 - **BiRefNet, frame by frame (top):** core Remove Background on every frame. Best for hair on a plain background. Core nodes only.
 - **SAM 3.1 + MatAnyone 2 (bottom):** for dark rooms, busy walls and products. SAM 3.1 finds what you type, and MatAnyone 2 carries its mask through the clip as a soft, steady matte. Needs [our MatAnyone 2 node](https://github.com/JanRTstudio/ComfyUI-JanRT-MatAnyone2).

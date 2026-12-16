@@ -10,6 +10,8 @@ The workflow from the JanRT Studio video ([watch on YouTube](https://youtu.be/xP
 | `ace_music_songwriter_scoreroll.json` | The workflow. |
 | `kitchen_soul.mp3` | The song from the video's demo (121s), made by this workflow as it opens. The workflow is saved inside: drag it onto ComfyUI to open it. |
 
+**Don't want to install our nodes?** Use ComfyUI's own ACE Music Flash template: in ComfyUI, **Templates**, search "ACE Music Flash", or download [audio_ace_music_flash.json](https://github.com/Comfy-Org/workflow_templates/blob/main/templates/audio_ace_music_flash.json) from Comfy-Org. Type your caption and lyrics into its boxes and Run; the model and the tips below are the same.
+
 **Download:** open a file and click **Download raw file** (no GitHub account needed), or use **Code > Download ZIP** for everything. Drag the `.json` (or the `.mp3`) onto the ComfyUI canvas.
 
 ## Before you run
@@ -19,10 +21,10 @@ The workflow from the JanRT Studio video ([watch on YouTube](https://youtu.be/xP
 
   ```
   git clone --branch v0.1.0 https://github.com/JanRTstudio/ComfyUI-JanRT-ScoreRoll
-  git clone --branch v0.1.0 https://github.com/JanRTstudio/ComfyUI-JanRT-Songwriter
+  git clone --branch v0.2.0 https://github.com/JanRTstudio/ComfyUI-JanRT-Songwriter
   ```
 
-  No git? On each pack's page, **Releases > v0.1.0 > Source code (zip)**, and unzip it into `ComfyUI/custom_nodes`. Restart ComfyUI: both nodes are under **JanRT/audio**. Neither needs extra Python packages.
+  No git? On each pack's page, **Releases**, the version above, **Source code (zip)**, and unzip it into `ComfyUI/custom_nodes`. Restart ComfyUI: both nodes are under **JanRT/audio**. Neither needs extra Python packages.
 - **Get the model:**
 
 | File | Folder | Size |

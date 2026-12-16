@@ -26,6 +26,7 @@ Then drag the `.json` or the `.png` onto the ComfyUI canvas.
 | 2026-12 | Unlimited-SVG: Turn a Picture Back into an Editable SVG (Tested & Explained in ComfyUI) ([YouTube](https://youtu.be/TTBzUlknlL0)) | [2612-unlimited-svg](2612-unlimited-svg) | Unlimited-SVG |
 | 2026-12 | BiRefNet V2 vs 6 Background Removers: Only One Sees Through Glass (Tested in ComfyUI) ([YouTube](https://youtu.be/8Q5jwv_iUNQ)) | [2612-background-removal](2612-background-removal) | BiRefNet v1, BiRefNet V2, Lucida, BEN3 ([our node](https://github.com/JanRTstudio/ComfyUI-JanRT-BEN3)), WeVisOne-VL, RMBG 3.0, Qwen 2.1 |
 | 2026-12 | BiRefNet vs VRMBG-3.0 vs MatAnyone 2: Video Background Removal Without Flicker (Tested in ComfyUI) ([YouTube](https://youtu.be/g8_SOPXHTng)) | [2612-video-background-removal](2612-video-background-removal) | BiRefNet, SAM 3.1, MatAnyone 2 ([our node](https://github.com/JanRTstudio/ComfyUI-JanRT-MatAnyone2)) |
+| 2026-12 | ACE Music Flash: Swap the Singer, Keep the Melody, Edit the Notes (Tested & Explained in ComfyUI) ([YouTube](https://youtu.be/xPbPoHCXkuM)) | [2612-ace-music](2612-ace-music) | ACE Music V1 Flash, Qwen4-35B-A3B (optional); our nodes: [Score Roll](https://github.com/JanRTstudio/ComfyUI-JanRT-ScoreRoll), [Songwriter](https://github.com/JanRTstudio/ComfyUI-JanRT-Songwriter) |
 
 Each folder says which ComfyUI version it was made on. If a node shows a red outline, update ComfyUI first.
 

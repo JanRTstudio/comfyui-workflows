@@ -1,0 +1,1245 @@
+{
+  "id": "6a5bbd23-9317-4ea9-a9e9-b5d0e2f9fdfb",
+  "revision": 0,
+  "last_node_id": 23,
+  "last_link_id": 37,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "CheckpointLoaderSimple",
+      "pos": [
+        -210,
+        50
+      ],
+      "size": [
+        380,
+        110
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CheckpointLoaderSimple",
+        "models": [
+          {
+            "name": "ace_music_v1_flash_int8_convrot.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/ACE-Music-V1-Flash/resolve/main/checkpoints/ace_music_v1_flash_int8_convrot.safetensors",
+            "hash": "488199ccb20e60b094a89b4f0a1e3a1d490a474e82eafe81ccb7c8baaa7fa71f",
+            "hash_type": "SHA256",
+            "directory": "checkpoints"
+          }
+        ]
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            15
+          ]
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "slot_index": 1,
+          "links": [
+            1,
+            6
+          ]
+        },
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 2,
+          "links": [
+            21
+          ]
+        }
+      ],
+      "widgets_values": [
+        "ace_music_v1_flash_int8_convrot.safetensors"
+      ],
+      "widgets_values_named": {
+        "ckpt_name": "ace_music_v1_flash_int8_convrot.safetensors"
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 5,
+      "type": "SeedNode",
+      "pos": [
+        -250,
+        1270
+      ],
+      "size": [
+        460,
+        90
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SeedNode"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "seed",
+          "type": "INT",
+          "slot_index": 0,
+          "links": [
+            5,
+            10,
+            19
+          ]
+        }
+      ],
+      "widgets_values": [
+        42,
+        "fixed"
+      ],
+      "widgets_values_named": {
+        "seed": 42,
+        "control_after_generate": "fixed"
+      }
+    },
+    {
+      "id": 6,
+      "type": "AceMusicFlashGenerateABC",
+      "pos": [
+        310,
+        60
+      ],
+      "size": [
+        430,
+        550
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "showAdvanced": false,
+      "properties": {
+        "Node name for S&R": "AceMusicFlashGenerateABC"
+      },
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 1
+        },
+        {
+          "name": "caption",
+          "type": "STRING",
+          "widget": {
+            "name": "caption"
+          },
+          "link": 26
+        },
+        {
+          "name": "lyrics",
+          "type": "STRING",
+          "widget": {
+            "name": "lyrics"
+          },
+          "link": 27
+        },
+        {
+          "name": "duration",
+          "type": "FLOAT",
+          "widget": {
+            "name": "duration"
+          },
+          "link": 28
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "abc",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": [
+            32
+          ]
+        },
+        {
+          "name": "plan",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": [
+            36
+          ]
+        }
+      ],
+      "widgets_values": [
+        "",
+        "",
+        31,
+        7,
+        "fixed",
+        8192,
+        "generate",
+        1,
+        30,
+        0.9,
+        1,
+        0,
+        0.7,
+        30,
+        0.9,
+        1.005,
+        100,
+        2
+      ],
+      "widgets_values_named": {
+        "caption": "",
+        "lyrics": "",
+        "duration": 31,
+        "seed": 7,
+        "control_after_generate": "fixed",
+        "max_abc_tokens": 8192,
+        "plan_mode": "generate",
+        "plan_mode.plan_temperature": 1,
+        "plan_mode.plan_top_k": 30,
+        "plan_mode.plan_top_p": 0.9,
+        "plan_mode.plan_repetition_penalty": 1,
+        "plan_mode.plan_penalty_window": 0,
+        "abc_temperature": 0.7,
+        "abc_top_k": 30,
+        "abc_top_p": 0.9,
+        "abc_repetition_penalty": 1.005,
+        "abc_penalty_window": 100,
+        "loop_depth": 2
+      }
+    },
+    {
+      "id": 7,
+      "type": "TextEncodeAceMusicFlash",
+      "pos": [
+        310,
+        690
+      ],
+      "size": [
+        440,
+        660
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "showAdvanced": false,
+      "properties": {
+        "Node name for S&R": "TextEncodeAceMusicFlash"
+      },
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 6
+        },
+        {
+          "name": "caption",
+          "type": "STRING",
+          "widget": {
+            "name": "caption"
+          },
+          "link": 29
+        },
+        {
+          "name": "lyrics",
+          "type": "STRING",
+          "widget": {
+            "name": "lyrics"
+          },
+          "link": 30
+        },
+        {
+          "name": "duration",
+          "type": "FLOAT",
+          "widget": {
+            "name": "duration"
+          },
+          "link": 35
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": 10
+        },
+        {
+          "name": "plan_mode.plan",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "plan_mode.plan"
+          },
+          "link": 37
+        },
+        {
+          "name": "abc",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "abc"
+          },
+          "link": 34
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            14,
+            16
+          ]
+        },
+        {
+          "name": "seconds",
+          "type": "FLOAT",
+          "slot_index": 1,
+          "links": [
+            13
+          ]
+        }
+      ],
+      "widgets_values": [
+        "",
+        "",
+        31,
+        7,
+        "fixed",
+        false,
+        "use supplied plan",
+        "",
+        "",
+        1,
+        100,
+        0.95,
+        1.2,
+        50,
+        0.7,
+        30,
+        0.9,
+        1.005,
+        100,
+        2
+      ],
+      "widgets_values_named": {
+        "caption": "",
+        "lyrics": "",
+        "duration": 31,
+        "seed": 7,
+        "control_after_generate": "fixed",
+        "use_abc": false,
+        "plan_mode": "use supplied plan",
+        "plan_mode.plan": "",
+        "abc": "",
+        "music_temperature": 1,
+        "music_top_k": 100,
+        "music_top_p": 0.95,
+        "music_repetition_penalty": 1.2,
+        "music_penalty_window": 50,
+        "abc_temperature": 0.7,
+        "abc_top_k": 30,
+        "abc_top_p": 0.9,
+        "abc_repetition_penalty": 1.005,
+        "abc_penalty_window": 100,
+        "loop_depth": 2
+      }
+    },
+    {
+      "id": 8,
+      "type": "EmptyAceMusicFlashLatentAudio",
+      "pos": [
+        870,
+        100
+      ],
+      "size": [
+        330,
+        110
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "EmptyAceMusicFlashLatentAudio"
+      },
+      "inputs": [
+        {
+          "name": "seconds",
+          "type": "FLOAT",
+          "widget": {
+            "name": "seconds"
+          },
+          "link": 13
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            18
+          ]
+        }
+      ],
+      "widgets_values": [
+        31,
+        1
+      ],
+      "widgets_values_named": {
+        "seconds": 31,
+        "batch_size": 1
+      }
+    },
+    {
+      "id": 9,
+      "type": "ConditioningZeroOut",
+      "pos": [
+        550,
+        1390
+      ],
+      "size": [
+        300,
+        90
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 11,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ConditioningZeroOut"
+      },
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 14
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            17
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "type": "KSampler",
+      "pos": [
+        880,
+        430
+      ],
+      "size": [
+        330,
+        300
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 15
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": 19
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 16
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 17
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 18
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            20
+          ]
+        }
+      ],
+      "widgets_values": [
+        7,
+        "fixed",
+        15,
+        1,
+        "ab3",
+        "simple",
+        1
+      ],
+      "widgets_values_named": {
+        "seed": 7,
+        "control_after_generate": "fixed",
+        "steps": 15,
+        "cfg": 1,
+        "sampler_name": "ab3",
+        "scheduler": "simple",
+        "denoise": 1
+      }
+    },
+    {
+      "id": 11,
+      "type": "VAEDecodeAudio",
+      "pos": [
+        1310,
+        370
+      ],
+      "size": [
+        300,
+        90
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 14,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAEDecodeAudio"
+      },
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 20
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 21
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "slot_index": 0,
+          "links": [
+            23
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "type": "SaveAudioAdvanced",
+      "pos": [
+        1310,
+        510
+      ],
+      "size": [
+        880,
+        160
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "properties": {},
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 23
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "audio/ace_music_flash",
+        "mp3",
+        "V0"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "audio/ace_music_flash",
+        "format": "mp3",
+        "format.quality": "V0"
+      }
+    },
+    {
+      "id": 14,
+      "type": "MarkdownNote",
+      "pos": [
+        -820,
+        10
+      ],
+      "size": [
+        480,
+        560
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "inputs": [],
+      "outputs": [],
+      "title": "ACE Music Flash v1 — how to use this graph",
+      "widgets_values": [
+        "# ACE Music Flash v1 — how to use this graph\nOne song from one prompt: **≤600 s**, 48 kHz stereo, 30 languages or instrumental. Cost ≈ 15 s of compute per 31 s of audio.\n\n**Group 2 · User Inputs:** the **Songwriter** node. With **write_with_llm = yes**, a local LLM writes the **caption** and **lyrics** from your **idea** into its boxes, then the switch turns to **no** so you can edit them. With **no**, type your own caption and lyrics; no LLM needed. **seconds** = song length (ACE always fills it). **Seed** = plan + score + tokens (KSampler has its own seed for the waveform).\n\nCaption + lyrics ≤ 4096 characters. Output (group 6) → `output/audio/<prefix>_00001.flac`, flac / mp3 / opus.\n\nEach big node has its own note: **Generate ABC** writes the score, **Generate Music** turns text into audio.\n\n**Not possible here:** reference audio or timbre cover, prefix retake, section repaint, streaming, transcript, stems, voice clone."
+      ],
+      "widgets_values_named": {
+        "text": "# ACE Music Flash v1 — how to use this graph\nOne song from one prompt: **≤600 s**, 48 kHz stereo, 30 languages or instrumental. Cost ≈ 15 s of compute per 31 s of audio.\n\n**Group 2 · User Inputs:** the **Songwriter** node. With **write_with_llm = yes**, a local LLM writes the **caption** and **lyrics** from your **idea** into its boxes, then the switch turns to **no** so you can edit them. With **no**, type your own caption and lyrics; no LLM needed. **seconds** = song length (ACE always fills it). **Seed** = plan + score + tokens (KSampler has its own seed for the waveform).\n\nCaption + lyrics ≤ 4096 characters. Output (group 6) → `output/audio/<prefix>_00001.flac`, flac / mp3 / opus.\n\nEach big node has its own note: **Generate ABC** writes the score, **Generate Music** turns text into audio.\n\n**Not possible here:** reference audio or timbre cover, prefix retake, section repaint, streaming, transcript, stems, voice clone."
+      },
+      "color": "#262b31",
+      "bgcolor": "#141619"
+    },
+    {
+      "id": 15,
+      "type": "MarkdownNote",
+      "pos": [
+        830,
+        850
+      ],
+      "size": [
+        410,
+        550
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "inputs": [],
+      "outputs": [],
+      "title": "The two big nodes — what they do, how to use them",
+      "widgets_values": [
+        "# ACE Music Flash Generate ABC — writes the score\ncaption + lyrics → an ABC score (two voices + chord symbols) and a YAML plan (bpm / key / metre / language). **No audio.**\n\nIts `abc` and `plan` outputs are already wired into Generate Music, so score and plan stay in sync. `seed` changes the tune; `plan_mode = use supplied plan` is the only way to pin an exact bpm or `language: ja`. To skip this node: select it, **Ctrl+B**.\n\n# ACE Music Flash Generate Music — turns text into audio\ncaption + lyrics + the wired score → audio codes: `CONDITIONING` for KSampler and `seconds` for the empty latent. **`seconds` is the real length**; your duration only caps it.\n\nHow to run it: score wired (default, best structure) · **Ctrl+B** on the ABC node + `use_abc = true` (writes its own score) · **Ctrl+B** + `use_abc = false` (no score, fastest). Empty lyrics = instrumental.\n\nKeep `plan_mode = use supplied plan` while the plan wire is connected; `generate` would invent a plan and ignore that wire."
+      ],
+      "widgets_values_named": {
+        "text": "# ACE Music Flash Generate ABC — writes the score\ncaption + lyrics → an ABC score (two voices + chord symbols) and a YAML plan (bpm / key / metre / language). **No audio.**\n\nIts `abc` and `plan` outputs are already wired into Generate Music, so score and plan stay in sync. `seed` changes the tune; `plan_mode = use supplied plan` is the only way to pin an exact bpm or `language: ja`. To skip this node: select it, **Ctrl+B**.\n\n# ACE Music Flash Generate Music — turns text into audio\ncaption + lyrics + the wired score → audio codes: `CONDITIONING` for KSampler and `seconds` for the empty latent. **`seconds` is the real length**; your duration only caps it.\n\nHow to run it: score wired (default, best structure) · **Ctrl+B** on the ABC node + `use_abc = true` (writes its own score) · **Ctrl+B** + `use_abc = false` (no score, fastest). Empty lyrics = instrumental.\n\nKeep `plan_mode = use supplied plan` while the plan wire is connected; `generate` would invent a plan and ignore that wire."
+      },
+      "color": "#262b31",
+      "bgcolor": "#141619"
+    },
+    {
+      "id": 17,
+      "type": "MarkdownNote",
+      "pos": [
+        -820,
+        660
+      ],
+      "size": [
+        480,
+        300
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "inputs": [],
+      "outputs": [],
+      "title": "Model download — ACE Music Flash",
+      "widgets_values": [
+        "## Model Links\n**Repo**\n- [Hugging Face:Comfy-Org/ACE-Music-V1-Flash](https://huggingface.co/Comfy-Org/ACE-Music-V1-Flash)\n\n**checkpoints**\n\n- [ace_music_v1_flash_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/ACE-Music-V1-Flash/resolve/main/checkpoints/ace_music_v1_flash_int8_convrot.safetensors) (6.92 GB)\n\n## Model Storage Location\n\n```\n📂 ComfyUI/\n├── 📂 models/\n│   ├── 📂 checkpoints/\n│   │   └── ace_music_v1_flash_int8_convrot.safetensors\n```\n"
+      ],
+      "widgets_values_named": {
+        "text": "## Model Links\n**Repo**\n- [Hugging Face:Comfy-Org/ACE-Music-V1-Flash](https://huggingface.co/Comfy-Org/ACE-Music-V1-Flash)\n\n**checkpoints**\n\n- [ace_music_v1_flash_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/ACE-Music-V1-Flash/resolve/main/checkpoints/ace_music_v1_flash_int8_convrot.safetensors) (6.92 GB)\n\n## Model Storage Location\n\n```\n📂 ComfyUI/\n├── 📂 models/\n│   ├── 📂 checkpoints/\n│   │   └── ace_music_v1_flash_int8_convrot.safetensors\n```\n"
+      },
+      "color": "#262b31",
+      "bgcolor": "#141619"
+    },
+    {
+      "id": 19,
+      "type": "JanRTSongwriter",
+      "pos": [
+        -250,
+        290
+      ],
+      "size": [
+        460,
+        940.0000000000001
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "JanRTSongwriter"
+      },
+      "inputs": [
+        {
+          "name": "system_prompt",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "caption",
+          "type": "STRING",
+          "links": [
+            26,
+            29
+          ]
+        },
+        {
+          "name": "lyrics",
+          "type": "STRING",
+          "links": [
+            27,
+            30,
+            33
+          ]
+        },
+        {
+          "name": "seconds",
+          "type": "FLOAT",
+          "links": [
+            28
+          ]
+        }
+      ],
+      "widgets_values": [
+        false,
+        "A soul song about dancing in the kitchen at midnight.",
+        "Late-night soul with a low, honeyed female vocal, slightly husky and half-spoken, over a warm Wurlitzer, upright bass, brushed snare, and one muted trumpet. Dry close vocal, tape-saturated, drums pushed back like they're through a wall.",
+        "[Verse 1]\nClock over the sink says twelve,\nradio propped on the sill.\nI turn the stove light right down\nand the room starts to tilt.\n\n[Chorus]\nThis is the best I feel all week.\nNobody's counting on me.\nTwo steps is plenty for me.\nI'm no good at this, and I like it.\n\n[Verse 2]\nMy sister comes down for water,\nstops with the glass in her hand.\nShe sets it on the counter\nthen she dances where I stand.\n\n[Chorus]\nThis is the best I feel all week.\nNobody's counting on me.\nTwo steps is plenty for me.\nI'm no good at this, and I like it.",
+        "Qwen4-35B-A3B-GGUF/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+        120,
+        true,
+        7,
+        "fixed",
+        true,
+        8192,
+        16384,
+        2048,
+        600
+      ],
+      "widgets_values_named": {
+        "write_with_llm": false,
+        "idea": "A soul song about dancing in the kitchen at midnight.",
+        "caption": "Late-night soul with a low, honeyed female vocal, slightly husky and half-spoken, over a warm Wurlitzer, upright bass, brushed snare, and one muted trumpet. Dry close vocal, tape-saturated, drums pushed back like they're through a wall.",
+        "lyrics": "[Verse 1]\nClock over the sink says twelve,\nradio propped on the sill.\nI turn the stove light right down\nand the room starts to tilt.\n\n[Chorus]\nThis is the best I feel all week.\nNobody's counting on me.\nTwo steps is plenty for me.\nI'm no good at this, and I like it.\n\n[Verse 2]\nMy sister comes down for water,\nstops with the glass in her hand.\nShe sets it on the counter\nthen she dances where I stand.\n\n[Chorus]\nThis is the best I feel all week.\nNobody's counting on me.\nTwo steps is plenty for me.\nI'm no good at this, and I like it.",
+        "model": "Qwen4-35B-A3B-GGUF/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+        "seconds": 120,
+        "thinking": true,
+        "seed": 7,
+        "control_after_generate": "fixed",
+        "unload_after": true,
+        "max_tokens": 8192,
+        "context": 16384,
+        "moe_cache_mib": 2048,
+        "load_timeout": 600
+      }
+    },
+    {
+      "id": 20,
+      "type": "MarkdownNote",
+      "pos": [
+        -820,
+        1000
+      ],
+      "size": [
+        480,
+        400
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "properties": {},
+      "inputs": [],
+      "outputs": [],
+      "title": "Songwriter (local LLM)",
+      "widgets_values": [
+        "**Write your idea, Run.** The Songwriter writes the caption and lyrics into its boxes, then ACE Music sings them.\nAfter it writes, write_with_llm turns to **no**: edit the words and Run again; only the music is made again.\nNew words: switch it back to **yes** (change the Songwriter seed for a different take).\nNo LLM? Leave it on **no** and type your own caption and lyrics.\n\nSetup once (see the pack README):\n1. llama.cpp v1.1.1 or newer: copy `config.example.json` to `config.json` in the pack folder and put the path of `llama-server` in it.\n2. Model in `ComfyUI/models/llm`, e.g. Qwen4-35B-A3B UD-IQ4_XS (both parts in one folder; pick part 1).\n\nseconds: ACE always fills it. Two verses + two choruses need about **120s**; at 90s ours were cut off.\nThe LLM is unloaded after it writes (unload_after), so ACE Music gets the VRAM back."
+      ],
+      "widgets_values_named": {
+        "text": "**Write your idea, Run.** The Songwriter writes the caption and lyrics into its boxes, then ACE Music sings them.\nAfter it writes, write_with_llm turns to **no**: edit the words and Run again; only the music is made again.\nNew words: switch it back to **yes** (change the Songwriter seed for a different take).\nNo LLM? Leave it on **no** and type your own caption and lyrics.\n\nSetup once (see the pack README):\n1. llama.cpp v1.1.1 or newer: copy `config.example.json` to `config.json` in the pack folder and put the path of `llama-server` in it.\n2. Model in `ComfyUI/models/llm`, e.g. Qwen4-35B-A3B UD-IQ4_XS (both parts in one folder; pick part 1).\n\nseconds: ACE always fills it. Two verses + two choruses need about **120s**; at 90s ours were cut off.\nThe LLM is unloaded after it writes (unload_after), so ACE Music gets the VRAM back."
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 21,
+      "type": "JanRTScoreRoll",
+      "pos": [
+        310,
+        1580
+      ],
+      "size": [
+        920,
+        700
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "JanRTScoreRoll",
+        "scoreroll_source": {
+          "abc": "X:1\nT:\nM:4/4\nL:1/16\nQ:1/4=75\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:Bb\n% verse\nV: Vocal\n\"Bb\"z8z2d2ddcd-|\"D7\"ddd2d2z8z2|\"Gm\"z8zdcdc2Bc|\"Fm\"c2B2z4\"Bb7\"z8|\nV: Ins\nZ|z8d2^f2d2c2|B8z8|z6FGB2d2f2g2|\nV: Vocal\n\"Eb\"z4zGBGB2BBB2^c=c|\"Ebm6\"cBGz8z3FG|\"Bb\"d8z2f3ddd|\"F\"c2z6F2G2B2d2-|\nV: Ins\ne4z12|Z3|\n% chorus\nV: Vocal\n\"Bb\"d2d4d4d4d2|\"D7\"z8z2g2dd2c|\"Gm\"cBB8d4dc-|\"Fm\"c2z6\"Bb7\"g2f3dd2|\nV: Ins\nZ4|\nV: Vocal\n\"Eb\"cBBB3z8z2|\"Ebm\"z4zB^c2=c2B4B2|\"Bb\"z8\"Gm\"z8|\"Cm\"z4zGd2\"F7\"c2B2z4|\nV: Ins\nZ2|z4d'2g'2d'2g4d2|c4z12|\n% verse\nV: Vocal\n\"Bb\"z6zBdcd2dcdd|\"D7\"d2z12z2|\"Gm\"z4g2fdf4dddc|\"Fm\"cB3z4\"Bb7\"z8|\nV: Ins\nZ|z6zd^f2g2a2b2-|b4z12|Z|\nV: Vocal\n\"Eb\"z6zGBGBGB2c2|\"Ebm\"z8z2B2cBd2-|\"Bb\"dff8g2d2d2|\"F7\"c4z4F2G2B2d2-|\nV: Ins\nZ4|\n% chorus\nV: Vocal\n\"Bb\"d2d4d4d4d2|\"D7\"z8z2g2fd3|\"Gm\"cBB8d4dc-|\"Fm\"c2z6\"Bb7\"g2f3dd2|\nV: Ins\nZ4|\nV: Vocal\n\"Eb\"cBBB3z8z2|\"Ebm\"z4zB^c2=c2B4B2|\"Bb\"z8\"Gm\"z8|\"Cm\"z4zGd2\"F\"c2B2z4|\nV: Ins\nZ2|z4d2g2d2G4D2|C4z12|\n% outro\nV: Vocal\n\"Bb\"z16|\"D7\"z16|\"Gm\"z16|\"Fm\"z8\"Bb7\"z8|\nV: Ins\nz8z2F2GB2d-|d^c=c6z4zd3|cBBB8z4z|z2d2B2G2F2D2C2B,2|\nV: Vocal\n\"Eb\"z16|\"Ebm\"z16|\nV: Ins\nG,12C4|^F8z8|\n\n",
+          "lyrics": "[Verse 1]\nClock over the sink says twelve,\nradio propped on the sill.\nI turn the stove light right down\nand the room starts to tilt.\n\n[Chorus]\nThis is the best I feel all week.\nNobody's counting on me.\nTwo steps is plenty for me.\nI'm no good at this, and I like it.\n\n[Verse 2]\nMy sister comes down for water,\nstops with the glass in her hand.\nShe sets it on the counter\nthen she dances where I stand.\n\n[Chorus]\nThis is the best I feel all week.\nNobody's counting on me.\nTwo steps is plenty for me.\nI'm no good at this, and I like it.",
+          "info": {
+            "key": "Bb",
+            "minor": false,
+            "major": true,
+            "bpm": 75,
+            "sections": [
+              "verse",
+              "chorus",
+              "verse",
+              "chorus",
+              "outro"
+            ],
+            "seconds": 121.6
+          },
+          "edits": "{}"
+        },
+        "scoreroll_hash": -820612794
+      },
+      "inputs": [
+        {
+          "name": "abc",
+          "type": "STRING",
+          "link": 32
+        },
+        {
+          "name": "lyrics",
+          "shape": 7,
+          "type": "STRING",
+          "link": 33
+        },
+        {
+          "name": "plan",
+          "shape": 7,
+          "type": "STRING",
+          "link": 36
+        }
+      ],
+      "outputs": [
+        {
+          "name": "abc",
+          "type": "STRING",
+          "links": [
+            34
+          ]
+        },
+        {
+          "name": "seconds",
+          "type": "FLOAT",
+          "links": [
+            35
+          ]
+        },
+        {
+          "name": "plan",
+          "type": "STRING",
+          "links": [
+            37
+          ]
+        }
+      ],
+      "widgets_values": [
+        false,
+        "{\"notes\":{\"Vocal@35.500\":3}}",
+        ""
+      ],
+      "widgets_values_named": {
+        "stop_at_this_node": false,
+        "edits": "{\"notes\":{\"Vocal@35.500\":3}}",
+        "scoreroll": ""
+      }
+    },
+    {
+      "id": 22,
+      "type": "MarkdownNote",
+      "pos": [
+        -250,
+        1580
+      ],
+      "size": [
+        460,
+        560
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "properties": {},
+      "inputs": [],
+      "outputs": [],
+      "title": "Score Roll",
+      "widgets_values": [
+        "**See and hear the score before the song is made.** Generate ABC writes a score (melody, bass, chords); the roll shows it, and **Play** plays it on a simple piano.\n\n**Edit with the buttons, then Run:**\n- **Key −/+**: up or down a semitone.\n- **Tempo −/+**: 5 BPM a step. The song gets longer or shorter with it.\n- **minor / major** under the roll, per verse and chorus: the same tune in a darker or brighter color.\n- **Drag a note** up or down to change it; double-click it to put it back. **Reset** = the score as written.\n\n**stop_at_this_node**: yes = Run stops here (write and listen to scores without making songs). No = the edited score goes on to Generate Music.\n\nAfter a Run, **Sound: Song** plays the finished song here, in time with the roll.\nIts `seconds` output feeds Generate Music, so the song is as long as the edited score."
+      ],
+      "widgets_values_named": {
+        "text": "**See and hear the score before the song is made.** Generate ABC writes a score (melody, bass, chords); the roll shows it, and **Play** plays it on a simple piano.\n\n**Edit with the buttons, then Run:**\n- **Key −/+**: up or down a semitone.\n- **Tempo −/+**: 5 BPM a step. The song gets longer or shorter with it.\n- **minor / major** under the roll, per verse and chorus: the same tune in a darker or brighter color.\n- **Drag a note** up or down to change it; double-click it to put it back. **Reset** = the score as written.\n\n**stop_at_this_node**: yes = Run stops here (write and listen to scores without making songs). No = the edited score goes on to Generate Music.\n\nAfter a Run, **Sound: Song** plays the finished song here, in time with the roll.\nIts `seconds` output feeds Generate Music, so the song is as long as the edited score."
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 23,
+      "type": "MarkdownNote",
+      "pos": [
+        -820,
+        -300
+      ],
+      "size": [
+        1000,
+        230
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Start here",
+      "properties": {},
+      "widgets_values": [
+        "## Write a song, see its score, move a note (JanRT Studio)\nComfyUI v0.49.0 or newer + our two nodes: **ComfyUI-JanRT-Songwriter** and **ComfyUI-JanRT-ScoreRoll** (v0.1.0 each). Model: `ace_music_v1_flash_int8_convrot.safetensors` in `models/checkpoints` (see the README).\n\n**It opens where the video's demo ended:** the Songwriter's words are written (write_with_llm is off) and one note is moved on the Score Roll (\"best\" in the first chorus, up 3). Press **Run** to make the same song. No LLM needed.\n\n**Your own song:** type your caption and lyrics in the Songwriter's boxes and Run. Or set write_with_llm to **yes**, type an idea and Run: a local LLM writes the words (needs llama.cpp + a GGUF model, see the README). **Score Roll:** press Play to hear the score on a piano, drag a note up or down, then Run. After the run, **Song** plays the finished song in time with the roll."
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    }
+  ],
+  "links": [
+    [
+      13,
+      7,
+      1,
+      8,
+      0,
+      "FLOAT"
+    ],
+    [
+      14,
+      7,
+      0,
+      9,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      15,
+      1,
+      0,
+      10,
+      0,
+      "MODEL"
+    ],
+    [
+      20,
+      10,
+      0,
+      11,
+      0,
+      "LATENT"
+    ],
+    [
+      21,
+      1,
+      2,
+      11,
+      1,
+      "VAE"
+    ],
+    [
+      19,
+      5,
+      0,
+      10,
+      1,
+      "INT"
+    ],
+    [
+      16,
+      7,
+      0,
+      10,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      17,
+      9,
+      0,
+      10,
+      3,
+      "CONDITIONING"
+    ],
+    [
+      18,
+      8,
+      0,
+      10,
+      4,
+      "LATENT"
+    ],
+    [
+      32,
+      6,
+      0,
+      21,
+      0,
+      "STRING"
+    ],
+    [
+      33,
+      19,
+      1,
+      21,
+      1,
+      "STRING"
+    ],
+    [
+      36,
+      6,
+      1,
+      21,
+      2,
+      "STRING"
+    ],
+    [
+      1,
+      1,
+      1,
+      6,
+      0,
+      "CLIP"
+    ],
+    [
+      26,
+      19,
+      0,
+      6,
+      1,
+      "STRING"
+    ],
+    [
+      27,
+      19,
+      1,
+      6,
+      2,
+      "STRING"
+    ],
+    [
+      28,
+      19,
+      2,
+      6,
+      3,
+      "FLOAT"
+    ],
+    [
+      5,
+      5,
+      0,
+      6,
+      4,
+      "INT"
+    ],
+    [
+      6,
+      1,
+      1,
+      7,
+      0,
+      "CLIP"
+    ],
+    [
+      29,
+      19,
+      0,
+      7,
+      1,
+      "STRING"
+    ],
+    [
+      30,
+      19,
+      1,
+      7,
+      2,
+      "STRING"
+    ],
+    [
+      35,
+      21,
+      1,
+      7,
+      3,
+      "FLOAT"
+    ],
+    [
+      10,
+      5,
+      0,
+      7,
+      4,
+      "INT"
+    ],
+    [
+      37,
+      21,
+      2,
+      7,
+      5,
+      "STRING"
+    ],
+    [
+      34,
+      21,
+      0,
+      7,
+      6,
+      "STRING"
+    ],
+    [
+      23,
+      11,
+      0,
+      13,
+      0,
+      "AUDIO"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "1 · Model",
+      "bounding": [
+        -280,
+        -30,
+        510,
+        230
+      ],
+      "color": "#444",
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "2 · User Inputs",
+      "bounding": [
+        -280,
+        240,
+        510,
+        1160
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "3 · Music tokens + plan",
+      "bounding": [
+        260,
+        -30,
+        530,
+        1430
+      ],
+      "color": "#444",
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "4 · empty latent",
+      "bounding": [
+        830,
+        -30,
+        410,
+        290
+      ],
+      "color": "#444",
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "5 · Sampling — KSampler",
+      "bounding": [
+        830,
+        290,
+        410,
+        500
+      ],
+      "color": "#444",
+      "flags": {}
+    },
+    {
+      "id": 6,
+      "title": "6 · Audio output",
+      "bounding": [
+        1270,
+        290,
+        950,
+        500
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 7,
+      "title": "7 · Score Roll: see, hear and edit the score",
+      "bounding": [
+        260,
+        1500,
+        1020,
+        820
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.5402298850574713,
+      "offset": [
+        1114.0425531914893,
+        506.59574468085106
+      ]
+    },
+    "frontendVersion": "1.61.17"
+  },
+  "version": 0.4
+}

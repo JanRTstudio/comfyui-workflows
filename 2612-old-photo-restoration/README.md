@@ -1,6 +1,6 @@
 # Old photo restoration in ComfyUI: Fibo 2.0 Dev (+ Ideogram 4.6, optional)
 
-The workflow from the JanRT Studio video ([watch on YouTube](YOUTUBE_LINK)), set up as the video's live demo: the official Fibo 2.0 Dev edit template with the enhancer off, about 2 MP and 20 steps, and a how-to note at the top left. Below it, an optional Ideogram 4.6 group, off by default.
+The workflow from the JanRT Studio video ([watch on YouTube](https://youtu.be/7O7Zn1R1E6A)), set up as the video's live demo: the official Fibo 2.0 Dev edit template with the enhancer off, about 2 MP and 20 steps, and a how-to note at the top left. Below it, an optional Ideogram 4.6 group, off by default.
 
 | File | What |
 |---|---|

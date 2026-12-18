@@ -9,6 +9,8 @@ The workflow from the JanRT Studio video ([watch on YouTube](https://youtu.be/xP
 |---|---|
 | `ace_music_songwriter_scoreroll.json` | The workflow. |
 | `kitchen_soul.mp3` | The song from the video's demo (121s), made by this workflow as it opens. The workflow is saved inside: drag it onto ComfyUI to open it. |
+| `ace_music_yue2_render.json` | **New (Dec 18):** the same workflow, with **YuE2** playing ACE's music codes. Less fizz on the voice. See [Cleaner voice: YuE2 render](#cleaner-voice-yue2-render). |
+| `kitchen_soul_yue2.mp3` | The same song, played by YuE2: made by `ace_music_yue2_render.json` as it opens (workflow saved inside). |
 
 **Don't want to install our nodes?** Use ComfyUI's own ACE Music Flash template: in ComfyUI, **Templates**, search "ACE Music Flash", or download [audio_ace_music_flash.json](https://github.com/Comfy-Org/workflow_templates/blob/main/templates/audio_ace_music_flash.json) from Comfy-Org. Type your caption and lyrics into its boxes and Run; the model and the tips below are the same.
 
@@ -20,11 +22,13 @@ The workflow from the JanRT Studio video ([watch on YouTube](https://youtu.be/xP
 - **Install our two nodes.** In `ComfyUI/custom_nodes`, run:
 
   ```
-  git clone --branch v0.1.0 https://github.com/JanRTstudio/ComfyUI-JanRT-ScoreRoll
-  git clone --branch v0.2.0 https://github.com/JanRTstudio/ComfyUI-JanRT-Songwriter
+  git clone --branch v0.2.0 https://github.com/JanRTstudio/ComfyUI-JanRT-ScoreRoll
+  git clone --branch v0.2.1 https://github.com/JanRTstudio/ComfyUI-JanRT-Songwriter
   ```
 
   No git? On each pack's page, **Releases**, the version above, **Source code (zip)**, and unzip it into `ComfyUI/custom_nodes`. Restart ComfyUI: both nodes are under **JanRT/audio**. Neither needs extra Python packages.
+
+  Already installed? In each node's folder, `git fetch --tags`, then `git checkout v0.2.0` (Score Roll; v0.2.0 adds Render with YuE2) or `git checkout v0.2.1` (Songwriter).
 - **Get the model:**
 
 | File | Folder | Size |
@@ -45,6 +49,25 @@ On a 16 GB GPU (RTX 4070 Ti SUPER):
 2. **With the Songwriter** (switch on **yes**): the LLM adds about 40-60s, then unloads, so ACE Music gets the whole card.
 3. **Score Roll:** press **Play** to hear the score on a piano. Drag a note up or down (you hear each step; double-click it to put it back), or use the key, tempo and minor/major buttons. Then Run. When the song is done, **Sound: Song** plays it with the roll.
 
+## Cleaner voice: YuE2 render
+
+ACE Music Flash makes a song in two steps: it writes the song as music codes (the words, the tune and the performance), then its sound model turns the codes into audio. That sound model puts a fizz on sung vowels, in the 8-12 kHz band. YuE2 uses the same audio codec, so YuE2's sound model can play ACE's codes instead (idea: Reddit u/alwaysbeblepping).
+
+`ace_music_yue2_render.json` is the workflow above with that swap, done by **Render with YuE2** (in Score Roll v0.2.0). Everything before the sound is the same: Songwriter, Generate ABC, Score Roll, Generate Music.
+
+- **Same song:** on two ACE songs, YuE2 sang 98-100% of the lyric words and kept ACE's notes (chroma match 0.98). Compare `kitchen_soul.mp3` and `kitchen_soul_yue2.mp3`: same codes, two sound models.
+- **Less fizz:** energy above 10 kHz 0.19-0.20% / 0.87-0.91% for YuE2, against 0.30% / 2.8% for ACE.
+- **Speed:** about 38s for this 2-minute song on a 16 GB card, under 11 GB at its peak.
+- **Score Roll** works the same: after a Run, **Song** plays the YuE2 song in time with the roll.
+
+**One more model:**
+
+| File | Folder | Size |
+|---|---|---|
+| [`yue2_3b_int8_convrot.safetensors`](https://huggingface.co/Comfy-Org/YuE2/resolve/main/checkpoints/yue2_3b_int8_convrot.safetensors) | `models/checkpoints/` | 3.96 GB |
+
+**YuE2's licence is non-commercial** ([CC-BY-NC-4.0](https://huggingface.co/Comfy-Org/YuE2)): read it before you use the model or its songs commercially. The first workflow, with ACE's own sound, stays under ACE's licence.
+
 ## Tips
 
 - Describe the singer like a person: voice, texture, how close to the mic. There is no voice reference input in the open weights.
@@ -54,4 +77,4 @@ On a 16 GB GPU (RTX 4070 Ti SUPER):
 
 ## Licences
 
-The workflow is free to use (MIT, like this repo), and so are our two nodes (MIT). ACE Music V1 Flash has its own licence: the [ACE Music V1 Flash Community Licence](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash) (commercial use allowed under USD 500K; read it before you use the model or its songs commercially). Qwen4-35B-A3B is Apache-2.0; llama.cpp is MIT. The song in this folder was made with this workflow; its words were written by Qwen4-35B-A3B through our Songwriter node.
+The workflows are free to use (MIT, like this repo), and so are our two nodes (MIT). ACE Music V1 Flash has its own licence: the [ACE Music V1 Flash Community Licence](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash) (commercial use allowed under USD 500K; read it before you use the model or its songs commercially). YuE2 (only in `ace_music_yue2_render.json`) is [CC-BY-NC-4.0](https://huggingface.co/Comfy-Org/YuE2), non-commercial. Qwen4-35B-A3B is Apache-2.0; llama.cpp is MIT. The song in this folder was made with this workflow; its words were written by Qwen4-35B-A3B through our Songwriter node.

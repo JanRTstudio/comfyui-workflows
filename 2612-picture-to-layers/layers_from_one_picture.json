@@ -1,0 +1,2271 @@
+{
+ "id": "966e4829-0699-4b7a-84a4-47f358b6786e",
+ "revision": 0,
+ "last_node_id": 27,
+ "last_link_id": 33,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "LoadImage",
+   "pos": [
+    30,
+    70
+   ],
+   "size": [
+    460,
+    560
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "COMBO",
+     "widget": {
+      "name": "image"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      5,
+      9
+     ]
+    },
+    {
+     "localized_name": "MASK",
+     "name": "MASK",
+     "type": "MASK",
+     "links": null
+    }
+   ],
+   "widgets_values": [
+    "beach_dancer.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "beach_dancer.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 2,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    30,
+    708
+   ],
+   "size": [
+    460,
+    300
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "inputs": [
+    {
+     "localized_name": "value",
+     "name": "value",
+     "type": "STRING",
+     "widget": {
+      "name": "value"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "STRING",
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      1
+     ]
+    }
+   ],
+   "title": "Your part list (front to back)",
+   "widgets_values": [
+    "1 her flying hair only, without the face\n2 the dancer: head with face, body and dress\n3 all three seagulls, including the small one near the water\n4 background: beach, sea and sunset sky"
+   ],
+   "widgets_values_named": {
+    "value": "1 her flying hair only, without the face\n2 the dancer: head with face, body and dress\n3 all three seagulls, including the small one near the water\n4 background: beach, sea and sunset sky"
+   }
+  },
+  {
+   "id": 3,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    609.9999660915798,
+    70
+   ],
+   "size": [
+    460,
+    420
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "inputs": [
+    {
+     "localized_name": "value",
+     "name": "value",
+     "type": "STRING",
+     "widget": {
+      "name": "value"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "STRING",
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      2
+     ]
+    }
+   ],
+   "title": "Ming's planner prompt ({spec} = your list)",
+   "widgets_values": [
+    "You are a graphic-design layer-decomposition expert. You are given ONE flattened design image and a ROUGH layer plan from the user. Rewrite the rough plan into a precise layer decomposition that matches the image.\n\nUser's rough layer plan:\n{spec}\n\nGuidelines:\n- Follow the user's plan EXACTLY: use the same number of layers and the same per-layer role/meaning, in the same order. Layer 1 is the FRONT-most (topmost); the last layer is the background/environment. Stacking the layers back-to-front must reproduce the image.\n- For each layer, write a concrete one-or-two-sentence description grounded in the image: real colors, positions and shapes.\n- TEXT goes in the front layer(s); quote any real text VERBATIM in double quotes and keep its original language (do not translate).\n- A text-supporting CARD / PANEL / BADGE / BANNER is its OWN layer directly behind the text — do not merge it into the text layer or into the background.\n- The MAIN SUBJECT (hero product/photo/illustration) is its own layer.\n- The BACKGROUND/ENVIRONMENT is the LAST layer and ABSORBS supporting props and surfaces under the subject (tables, boards, plates, floors, shadows, gradients, patterns) — these are NOT separate layers.\n\nWrite the description DIRECTLY about the content; do NOT mention \"image\" or narrate your reasoning. Output EXACTLY in this format and NOTHING else (N = the number of layers in the user's plan):\n\nDecompose this image into N layers with the following specifications:\n\nNumber of layers: N\nLayer 1: <front-most layer>\nLayer 2: <...>\nLayer N: <background/environment layer>"
+   ],
+   "widgets_values_named": {
+    "value": "You are a graphic-design layer-decomposition expert. You are given ONE flattened design image and a ROUGH layer plan from the user. Rewrite the rough plan into a precise layer decomposition that matches the image.\n\nUser's rough layer plan:\n{spec}\n\nGuidelines:\n- Follow the user's plan EXACTLY: use the same number of layers and the same per-layer role/meaning, in the same order. Layer 1 is the FRONT-most (topmost); the last layer is the background/environment. Stacking the layers back-to-front must reproduce the image.\n- For each layer, write a concrete one-or-two-sentence description grounded in the image: real colors, positions and shapes.\n- TEXT goes in the front layer(s); quote any real text VERBATIM in double quotes and keep its original language (do not translate).\n- A text-supporting CARD / PANEL / BADGE / BANNER is its OWN layer directly behind the text — do not merge it into the text layer or into the background.\n- The MAIN SUBJECT (hero product/photo/illustration) is its own layer.\n- The BACKGROUND/ENVIRONMENT is the LAST layer and ABSORBS supporting props and surfaces under the subject (tables, boards, plates, floors, shadows, gradients, patterns) — these are NOT separate layers.\n\nWrite the description DIRECTLY about the content; do NOT mention \"image\" or narrate your reasoning. Output EXACTLY in this format and NOTHING else (N = the number of layers in the user's plan):\n\nDecompose this image into N layers with the following specifications:\n\nNumber of layers: N\nLayer 1: <front-most layer>\nLayer 2: <...>\nLayer N: <background/environment layer>"
+   }
+  },
+  {
+   "id": 4,
+   "type": "StringReplace",
+   "pos": [
+    609.9999660915798,
+    568
+   ],
+   "size": [
+    400,
+    200
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "StringReplace"
+   },
+   "inputs": [
+    {
+     "localized_name": "string",
+     "name": "string",
+     "type": "STRING",
+     "widget": {
+      "name": "string"
+     },
+     "link": 2
+    },
+    {
+     "localized_name": "find",
+     "name": "find",
+     "type": "STRING",
+     "widget": {
+      "name": "find"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "replace",
+     "name": "replace",
+     "type": "STRING",
+     "widget": {
+      "name": "replace"
+     },
+     "link": 1
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "STRING",
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      4
+     ]
+    }
+   ],
+   "title": "Put your list in",
+   "widgets_values": [
+    "",
+    "{spec}",
+    ""
+   ],
+   "widgets_values_named": {
+    "string": "",
+    "find": "{spec}",
+    "replace": ""
+   }
+  },
+  {
+   "id": 5,
+   "type": "CLIPLoader",
+   "pos": [
+    609.9999660915798,
+    846
+   ],
+   "size": [
+    270,
+    106
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "CLIPLoader",
+    "models": [
+     {
+      "name": "qwen3.5_9b_w4a8_gptq.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Qwen3.5/resolve/main/text_encoders/qwen3.5_9b_w4a8_gptq.safetensors",
+      "hash": "4cc6a1543ad2061806da46f35f90cadb4801dcba246c44782cf42ec0feb6407c",
+      "hash_type": "SHA256",
+      "directory": "text_encoders"
+     }
+    ]
+   },
+   "inputs": [
+    {
+     "localized_name": "clip_name",
+     "name": "clip_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "clip_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "type",
+     "name": "type",
+     "type": "COMBO",
+     "widget": {
+      "name": "type"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "device",
+     "name": "device",
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "device"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CLIP",
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      3
+     ]
+    }
+   ],
+   "title": "Planner: Qwen 3.5 9B",
+   "widgets_values": [
+    "qwen3.5_9b_w4a8_gptq.safetensors",
+    "stable_diffusion",
+    "default"
+   ],
+   "widgets_values_named": {
+    "clip_name": "qwen3.5_9b_w4a8_gptq.safetensors",
+    "type": "stable_diffusion",
+    "device": "default"
+   }
+  },
+  {
+   "id": 6,
+   "type": "TextGenerateV2",
+   "pos": [
+    1140.0000339084202,
+    70
+   ],
+   "size": [
+    400,
+    496
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "TextGenerateV2"
+   },
+   "inputs": [
+    {
+     "localized_name": "clip",
+     "name": "clip",
+     "type": "CLIP",
+     "link": 3
+    },
+    {
+     "localized_name": "prompt",
+     "name": "prompt",
+     "type": "STRING",
+     "widget": {
+      "name": "prompt"
+     },
+     "link": 4
+    },
+    {
+     "localized_name": "max_length",
+     "name": "max_length",
+     "type": "INT",
+     "widget": {
+      "name": "max_length"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "Sampling Mode",
+     "name": "sampling_mode",
+     "type": "COMFY_DYNAMICCOMBO_V3",
+     "widget": {
+      "name": "sampling_mode"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "temperature",
+     "name": "sampling_mode.temperature",
+     "type": "FLOAT",
+     "widget": {
+      "name": "sampling_mode.temperature"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "top_k",
+     "name": "sampling_mode.top_k",
+     "type": "INT",
+     "widget": {
+      "name": "sampling_mode.top_k"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "top_p",
+     "name": "sampling_mode.top_p",
+     "type": "FLOAT",
+     "widget": {
+      "name": "sampling_mode.top_p"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "min_p",
+     "name": "sampling_mode.min_p",
+     "type": "FLOAT",
+     "widget": {
+      "name": "sampling_mode.min_p"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "repetition_penalty",
+     "name": "sampling_mode.repetition_penalty",
+     "type": "FLOAT",
+     "widget": {
+      "name": "sampling_mode.repetition_penalty"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "presence_penalty",
+     "name": "sampling_mode.presence_penalty",
+     "type": "FLOAT",
+     "widget": {
+      "name": "sampling_mode.presence_penalty"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "seed",
+     "name": "sampling_mode.seed",
+     "type": "INT",
+     "widget": {
+      "name": "sampling_mode.seed"
+     },
+     "link": null
+    },
+    {
+     "name": "images",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "localized_name": "image1",
+     "name": "images.image1",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 5
+    },
+    {
+     "localized_name": "image2",
+     "name": "images.image2",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "name": "videos",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "localized_name": "video1",
+     "name": "videos.video1",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "name": "audios",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "localized_name": "audio1",
+     "name": "audios.audio1",
+     "shape": 7,
+     "type": "AUDIO",
+     "link": null
+    },
+    {
+     "localized_name": "thinking",
+     "name": "thinking",
+     "shape": 7,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "thinking"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "use_default_template",
+     "name": "use_default_template",
+     "shape": 7,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "use_default_template"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "mtp",
+     "name": "mtp",
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "mtp"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "system_prompt",
+     "name": "system_prompt",
+     "shape": 7,
+     "type": "STRING",
+     "link": null
+    },
+    {
+     "localized_name": "model_state",
+     "name": "model_state",
+     "shape": 7,
+     "type": "MODEL_STATE",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "generated_text",
+     "name": "generated_text",
+     "type": "STRING",
+     "links": [
+      6,
+      7,
+      17
+     ]
+    },
+    {
+     "localized_name": "thinking",
+     "name": "thinking",
+     "type": "STRING",
+     "links": null
+    },
+    {
+     "localized_name": "model_state",
+     "name": "model_state",
+     "type": "MODEL_STATE",
+     "links": null
+    }
+   ],
+   "title": "Planner writes the plan",
+   "widgets_values": [
+    "",
+    12000,
+    "on",
+    0.6,
+    20,
+    0.95,
+    0,
+    1,
+    1.5,
+    1,
+    true,
+    true,
+    "auto"
+   ],
+   "widgets_values_named": {
+    "prompt": "",
+    "max_length": 12000,
+    "sampling_mode": "on",
+    "sampling_mode.temperature": 0.6,
+    "sampling_mode.top_k": 20,
+    "sampling_mode.top_p": 0.95,
+    "sampling_mode.min_p": 0,
+    "sampling_mode.repetition_penalty": 1,
+    "sampling_mode.presence_penalty": 1.5,
+    "sampling_mode.seed": 1,
+    "thinking": true,
+    "use_default_template": true,
+    "mtp": "auto"
+   }
+  },
+  {
+   "id": 7,
+   "type": "PreviewAny",
+   "pos": [
+    1609.9998982747397,
+    70
+   ],
+   "size": [
+    520,
+    640
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PreviewAny"
+   },
+   "inputs": [
+    {
+     "localized_name": "source",
+     "name": "source",
+     "type": "*",
+     "link": 6
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "STRING",
+     "name": "STRING",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "title": "The plan",
+   "widgets_values": [],
+   "widgets_values_named": {}
+  },
+  {
+   "id": 8,
+   "type": "RegexExtract",
+   "pos": [
+    1609.9998982747397,
+    788
+   ],
+   "size": [
+    400,
+    282
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "RegexExtract"
+   },
+   "inputs": [
+    {
+     "localized_name": "string",
+     "name": "string",
+     "type": "STRING",
+     "widget": {
+      "name": "string"
+     },
+     "link": 7
+    },
+    {
+     "localized_name": "regex_pattern",
+     "name": "regex_pattern",
+     "type": "STRING",
+     "widget": {
+      "name": "regex_pattern"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "mode",
+     "name": "mode",
+     "type": "COMBO",
+     "widget": {
+      "name": "mode"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "case_insensitive",
+     "name": "case_insensitive",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "case_insensitive"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "multiline",
+     "name": "multiline",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "multiline"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "dotall",
+     "name": "dotall",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "dotall"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "group_index",
+     "name": "group_index",
+     "type": "INT",
+     "widget": {
+      "name": "group_index"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "STRING",
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      8
+     ]
+    },
+    {
+     "localized_name": "matches",
+     "name": "matches",
+     "shape": 6,
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "title": "Layer count",
+   "widgets_values": [
+    "",
+    "Number of layers:\\s*(\\d+)",
+    "First Group",
+    true,
+    false,
+    false,
+    1
+   ],
+   "widgets_values_named": {
+    "string": "",
+    "regex_pattern": "Number of layers:\\s*(\\d+)",
+    "mode": "First Group",
+    "case_insensitive": true,
+    "multiline": false,
+    "dotall": false,
+    "group_index": 1
+   }
+  },
+  {
+   "id": 9,
+   "type": "ComfyNumberConvert",
+   "pos": [
+    1609.9998982747397,
+    1147.9999864366318
+   ],
+   "size": [
+    149.4458984375,
+    46
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ComfyNumberConvert"
+   },
+   "inputs": [
+    {
+     "localized_name": "value",
+     "name": "value",
+     "type": "INT,FLOAT,STRING,BOOLEAN",
+     "link": 8
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "FLOAT",
+     "name": "FLOAT",
+     "type": "FLOAT",
+     "links": null
+    },
+    {
+     "localized_name": "INT",
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      22
+     ]
+    }
+   ],
+   "title": "Count as a number"
+  },
+  {
+   "id": 10,
+   "type": "ImageScaleToTotalPixels",
+   "pos": [
+    30,
+    1411.9999593098958
+   ],
+   "size": [
+    276.4927734375,
+    106
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ImageScaleToTotalPixels"
+   },
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 9
+    },
+    {
+     "localized_name": "upscale_method",
+     "name": "upscale_method",
+     "type": "COMBO",
+     "widget": {
+      "name": "upscale_method"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "megapixels",
+     "name": "megapixels",
+     "type": "FLOAT",
+     "widget": {
+      "name": "megapixels"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "resolution_steps",
+     "name": "resolution_steps",
+     "type": "INT",
+     "widget": {
+      "name": "resolution_steps"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      10,
+      18,
+      19
+     ]
+    }
+   ],
+   "title": "Size: 1 MP = 1024 × 1024",
+   "widgets_values": [
+    "lanczos",
+    1,
+    16
+   ],
+   "widgets_values_named": {
+    "upscale_method": "lanczos",
+    "megapixels": 1,
+    "resolution_steps": 16
+   }
+  },
+  {
+   "id": 11,
+   "type": "GetImageSize",
+   "pos": [
+    30,
+    1603.9999491373696
+   ],
+   "size": [
+    140,
+    66
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "GetImageSize"
+   },
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 10
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "width",
+     "name": "width",
+     "type": "INT",
+     "links": [
+      20
+     ]
+    },
+    {
+     "localized_name": "height",
+     "name": "height",
+     "type": "INT",
+     "links": [
+      21
+     ]
+    },
+    {
+     "localized_name": "batch_size",
+     "name": "batch_size",
+     "type": "INT",
+     "links": null
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "type": "UNETLoader",
+   "pos": [
+    30,
+    1755.9999220106336
+   ],
+   "size": [
+    270,
+    82
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "UNETLoader",
+    "models": [
+     {
+      "name": "ming_image_0.2_design_layer_int8_convrot.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Ming-Image/resolve/main/diffusion_models/ming_image_0.2_design_layer_int8_convrot.safetensors",
+      "hash": "b5fab38660e0350634a199a04f39b019ec5fe0d134b60934a3541bf28dd5b86f",
+      "hash_type": "SHA256",
+      "directory": "diffusion_models"
+     }
+    ]
+   },
+   "inputs": [
+    {
+     "localized_name": "unet_name",
+     "name": "unet_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "unet_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "weight_dtype",
+     "name": "weight_dtype",
+     "type": "COMBO",
+     "widget": {
+      "name": "weight_dtype"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "MODEL",
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      11
+     ]
+    }
+   ],
+   "title": "Ming 0.2 Design-Layer",
+   "widgets_values": [
+    "ming_image_0.2_design_layer_int8_convrot.safetensors",
+    "default"
+   ],
+   "widgets_values_named": {
+    "unet_name": "ming_image_0.2_design_layer_int8_convrot.safetensors",
+    "weight_dtype": "default"
+   }
+  },
+  {
+   "id": 13,
+   "type": "ModelSamplingAuraFlow",
+   "pos": [
+    30,
+    1919.9998813205293
+   ],
+   "size": [
+    270,
+    82
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ModelSamplingAuraFlow"
+   },
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 11
+    },
+    {
+     "localized_name": "shift",
+     "name": "shift",
+     "type": "FLOAT",
+     "widget": {
+      "name": "shift"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "sampling",
+     "name": "sampling",
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "sampling"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "MODEL",
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      12
+     ]
+    }
+   ],
+   "widgets_values": [
+    3.16,
+    "flow"
+   ],
+   "widgets_values_named": {
+    "shift": 3.16,
+    "sampling": "flow"
+   }
+  },
+  {
+   "id": 14,
+   "type": "CLIPLoader",
+   "pos": [
+    30,
+    2083.9998406304253
+   ],
+   "size": [
+    270,
+    106
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "CLIPLoader",
+    "models": [
+     {
+      "name": "ming_image_0.2_ling_mini_2.0_layer_w4a8.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Ming-Image/resolve/main/text_encoders/ming_image_0.2_ling_mini_2.0_layer_w4a8.safetensors",
+      "hash": "9a150919e3066f65d6612a46c501980c7c248e80f1c08859030fec9092e436f6",
+      "hash_type": "SHA256",
+      "directory": "text_encoders"
+     }
+    ]
+   },
+   "inputs": [
+    {
+     "localized_name": "clip_name",
+     "name": "clip_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "clip_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "type",
+     "name": "type",
+     "type": "COMBO",
+     "widget": {
+      "name": "type"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "device",
+     "name": "device",
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "device"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CLIP",
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      13,
+      14
+     ]
+    }
+   ],
+   "title": "Ming text encoder",
+   "widgets_values": [
+    "ming_image_0.2_ling_mini_2.0_layer_w4a8.safetensors",
+    "qwen_image",
+    "default"
+   ],
+   "widgets_values_named": {
+    "clip_name": "ming_image_0.2_ling_mini_2.0_layer_w4a8.safetensors",
+    "type": "qwen_image",
+    "device": "default"
+   }
+  },
+  {
+   "id": 15,
+   "type": "VAELoader",
+   "pos": [
+    30,
+    2275.999813503689
+   ],
+   "size": [
+    270,
+    58
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "VAELoader",
+    "models": [
+     {
+      "name": "ming_image_vae_bf16.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Ming-Image/resolve/main/vae/ming_image_vae_bf16.safetensors",
+      "hash": "7f5bed402dc8c77dc2e0ab1929a85d4df433b7cf7b599dfa8c353da98db0b90a",
+      "hash_type": "SHA256",
+      "directory": "vae"
+     }
+    ]
+   },
+   "inputs": [
+    {
+     "localized_name": "vae_name",
+     "name": "vae_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "vae_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "VAE",
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      15,
+      16,
+      29
+     ]
+    }
+   ],
+   "widgets_values": [
+    "ming_image_vae_bf16.safetensors"
+   ],
+   "widgets_values_named": {
+    "vae_name": "ming_image_vae_bf16.safetensors"
+   }
+  },
+  {
+   "id": 16,
+   "type": "TextEncodeMingImageEdit",
+   "pos": [
+    376.484375,
+    1411.9999593098958
+   ],
+   "size": [
+    400,
+    200
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "TextEncodeMingImageEdit"
+   },
+   "inputs": [
+    {
+     "localized_name": "clip",
+     "name": "clip",
+     "type": "CLIP",
+     "link": 13
+    },
+    {
+     "localized_name": "prompt",
+     "name": "prompt",
+     "type": "STRING",
+     "widget": {
+      "name": "prompt"
+     },
+     "link": 17
+    },
+    {
+     "name": "images",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "localized_name": "image_1",
+     "name": "images.image_1",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 18
+    },
+    {
+     "localized_name": "image_2",
+     "name": "images.image_2",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "shape": 7,
+     "type": "VAE",
+     "link": 15
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CONDITIONING",
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      23
+     ]
+    }
+   ],
+   "title": "Ming: the plan + your picture",
+   "widgets_values": [
+    ""
+   ],
+   "widgets_values_named": {
+    "prompt": ""
+   }
+  },
+  {
+   "id": 17,
+   "type": "TextEncodeMingImageEdit",
+   "pos": [
+    376.484375,
+    1689.9999593098958
+   ],
+   "size": [
+    400,
+    200
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "TextEncodeMingImageEdit"
+   },
+   "inputs": [
+    {
+     "localized_name": "clip",
+     "name": "clip",
+     "type": "CLIP",
+     "link": 14
+    },
+    {
+     "localized_name": "prompt",
+     "name": "prompt",
+     "type": "STRING",
+     "widget": {
+      "name": "prompt"
+     },
+     "link": null
+    },
+    {
+     "name": "images",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "localized_name": "image_1",
+     "name": "images.image_1",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 19
+    },
+    {
+     "localized_name": "image_2",
+     "name": "images.image_2",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "shape": 7,
+     "type": "VAE",
+     "link": 16
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CONDITIONING",
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      24
+     ]
+    }
+   ],
+   "title": "Ming: empty negative",
+   "widgets_values": [
+    ""
+   ],
+   "widgets_values_named": {
+    "prompt": ""
+   }
+  },
+  {
+   "id": 18,
+   "type": "EmptyQwenImageLayeredLatentImage",
+   "pos": [
+    376.484375,
+    1967.9999593098958
+   ],
+   "size": [
+    330.9341796875,
+    130
+   ],
+   "flags": {},
+   "order": 20,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "EmptyQwenImageLayeredLatentImage"
+   },
+   "inputs": [
+    {
+     "localized_name": "width",
+     "name": "width",
+     "type": "INT",
+     "widget": {
+      "name": "width"
+     },
+     "link": 20
+    },
+    {
+     "localized_name": "height",
+     "name": "height",
+     "type": "INT",
+     "widget": {
+      "name": "height"
+     },
+     "link": 21
+    },
+    {
+     "localized_name": "layers",
+     "name": "layers",
+     "type": "INT",
+     "widget": {
+      "name": "layers"
+     },
+     "link": 22
+    },
+    {
+     "localized_name": "batch_size",
+     "name": "batch_size",
+     "type": "INT",
+     "widget": {
+      "name": "batch_size"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "LATENT",
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      25
+     ]
+    }
+   ],
+   "title": "Layers latent",
+   "widgets_values": [
+    640,
+    640,
+    3,
+    1
+   ],
+   "widgets_values_named": {
+    "width": 640,
+    "height": 640,
+    "layers": 3,
+    "batch_size": 1
+   }
+  },
+  {
+   "id": 19,
+   "type": "KSampler",
+   "pos": [
+    846.484375,
+    1411.9999593098958
+   ],
+   "size": [
+    270,
+    262
+   ],
+   "flags": {},
+   "order": 21,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 12
+    },
+    {
+     "localized_name": "seed",
+     "name": "seed",
+     "type": "INT",
+     "widget": {
+      "name": "seed"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "steps",
+     "name": "steps",
+     "type": "INT",
+     "widget": {
+      "name": "steps"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "cfg",
+     "name": "cfg",
+     "type": "FLOAT",
+     "widget": {
+      "name": "cfg"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "sampler_name",
+     "name": "sampler_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "sampler_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "scheduler",
+     "name": "scheduler",
+     "type": "COMBO",
+     "widget": {
+      "name": "scheduler"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "positive",
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 23
+    },
+    {
+     "localized_name": "negative",
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 24
+    },
+    {
+     "localized_name": "latent_image",
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 25
+    },
+    {
+     "localized_name": "denoise",
+     "name": "denoise",
+     "type": "FLOAT",
+     "widget": {
+      "name": "denoise"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "LATENT",
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      26
+     ]
+    }
+   ],
+   "widgets_values": [
+    1,
+    "fixed",
+    12,
+    2,
+    "euler",
+    "simple",
+    1
+   ],
+   "widgets_values_named": {
+    "seed": 1,
+    "control_after_generate": "fixed",
+    "steps": 12,
+    "cfg": 2,
+    "sampler_name": "euler",
+    "scheduler": "simple",
+    "denoise": 1
+   }
+  },
+  {
+   "id": 20,
+   "type": "LatentCut",
+   "pos": [
+    846.484375,
+    1751.9999457465278
+   ],
+   "size": [
+    270,
+    106
+   ],
+   "flags": {},
+   "order": 22,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LatentCut"
+   },
+   "inputs": [
+    {
+     "localized_name": "samples",
+     "name": "samples",
+     "type": "LATENT",
+     "link": 26
+    },
+    {
+     "localized_name": "dim",
+     "name": "dim",
+     "type": "COMBO",
+     "widget": {
+      "name": "dim"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "index",
+     "name": "index",
+     "type": "INT",
+     "widget": {
+      "name": "index"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "amount",
+     "name": "amount",
+     "type": "INT",
+     "widget": {
+      "name": "amount"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "LATENT",
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      27
+     ]
+    }
+   ],
+   "title": "Drop the composite frame",
+   "widgets_values": [
+    "t",
+    1,
+    16384
+   ],
+   "widgets_values_named": {
+    "dim": "t",
+    "index": 1,
+    "amount": 16384
+   }
+  },
+  {
+   "id": 21,
+   "type": "LatentCutToBatch",
+   "pos": [
+    846.484375,
+    1947.9998914930557
+   ],
+   "size": [
+    270,
+    82
+   ],
+   "flags": {},
+   "order": 23,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LatentCutToBatch"
+   },
+   "inputs": [
+    {
+     "localized_name": "samples",
+     "name": "samples",
+     "type": "LATENT",
+     "link": 27
+    },
+    {
+     "localized_name": "dim",
+     "name": "dim",
+     "type": "COMBO",
+     "widget": {
+      "name": "dim"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "slice_size",
+     "name": "slice_size",
+     "type": "INT",
+     "widget": {
+      "name": "slice_size"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "LATENT",
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      28
+     ]
+    }
+   ],
+   "title": "One frame per layer",
+   "widgets_values": [
+    "t",
+    1
+   ],
+   "widgets_values_named": {
+    "dim": "t",
+    "slice_size": 1
+   }
+  },
+  {
+   "id": 22,
+   "type": "VAEDecode",
+   "pos": [
+    846.484375,
+    2115.9998914930557
+   ],
+   "size": [
+    140,
+    46
+   ],
+   "flags": {},
+   "order": 24,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "inputs": [
+    {
+     "localized_name": "samples",
+     "name": "samples",
+     "type": "LATENT",
+     "link": 28
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 29
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      30,
+      31
+     ]
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "type": "PreviewImage",
+   "pos": [
+    1186.484375,
+    1411.9999593098958
+   ],
+   "size": [
+    560,
+    720
+   ],
+   "flags": {},
+   "order": 25,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PreviewImage"
+   },
+   "inputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "link": 30
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "links": null
+    }
+   ],
+   "title": "The layers"
+  },
+  {
+   "id": 24,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    1866.484375,
+    1411.9999593098958
+   ],
+   "size": [
+    460,
+    300
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "inputs": [
+    {
+     "localized_name": "value",
+     "name": "value",
+     "type": "STRING",
+     "widget": {
+      "name": "value"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "STRING",
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      32
+     ]
+    }
+   ],
+   "title": "Layer order (Ming: front first)",
+   "widgets_values": [
+    "[{\"x\":0,\"y\":0,\"width\":0,\"height\":0,\"metadata\":{\"z_index\":16,\"name\":\"Part 1 (front)\"}},{\"x\":0,\"y\":0,\"width\":0,\"height\":0,\"metadata\":{\"z_index\":15,\"name\":\"Part 2\"}},{\"x\":0,\"y\":0,\"width\":0,\"height\":0,\"metadata\":{\"z_index\":14,\"name\":\"Part 3\"}},{\"x\":0,\"y\":0,\"width\":0,\"height\":0,\"metadata\":{\"z_index\":13,\"name\":\"Part 4\"}},{\"x\":0,\"y\":0,\"width\":0,\"height\":0,\"metadata\":{\"z_index\":12,\"name\":\"Part 5\"}},{\"x\":0,\"y\":0,\"width\":0,\"height\":0,\"metadata\":{\"z_index\":11,\"name\":\"Part 6\"}},{\"x\":0,\"y\":0,\"width\":0,\"height\":0,\"metadata\":{\"z_index\":10,\"name\":\"Part 7\"}},{\"x\":0,\"y\":0,\"width\":0,\"height\":0,\"metadata\":{\"z_index\":9,\"name\":\"Part 8\"}},{\"x\":0,\"y\":0,\"width\":0,\"height\":0,\"metadata\":{\"z_index\":8,\"name\":\"Part 9\"}},{\"x\":0,\"y\":0,\"width\":0,\"height\":0,\"metadata\":{\"z_index\":7,\"name\":\"Part 10\"}},{\"x\":0,\"y\":0,\"width\":0,\"height\":0,\"metadata\":{\"z_index\":6,\"name\":\"Part 11\"}},{\"x\":0,\"y\":0,\"width\":0,\"height\":0,\"metadata\":{\"z_index\":5,\"name\":\"Part 12\"}},{\"x\":0,\"y\":0,\"width\":0,\"height\":0,\"metadata\":{\"z_index\":4,\"name\":\"Part 13\"}},{\"x\":0,\"y\":0,\"width\":0,\"height\":0,\"metadata\":{\"z_index\":3,\"name\":\"Part 14\"}},{\"x\":0,\"y\":0,\"width\":0,\"height\":0,\"metadata\":{\"z_index\":2,\"name\":\"Part 15\"}},{\"x\":0,\"y\":0,\"width\":0,\"height\":0,\"metadata\":{\"z_index\":1,\"name\":\"Part 16\"}}]"
+   ],
+   "widgets_values_named": {
+    "value": "[{\"x\":0,\"y\":0,\"width\":0,\"height\":0,\"metadata\":{\"z_index\":16,\"name\":\"Part 1 (front)\"}},{\"x\":0,\"y\":0,\"width\":0,\"height\":0,\"metadata\":{\"z_index\":15,\"name\":\"Part 2\"}},{\"x\":0,\"y\":0,\"width\":0,\"height\":0,\"metadata\":{\"z_index\":14,\"name\":\"Part 3\"}},{\"x\":0,\"y\":0,\"width\":0,\"height\":0,\"metadata\":{\"z_index\":13,\"name\":\"Part 4\"}},{\"x\":0,\"y\":0,\"width\":0,\"height\":0,\"metadata\":{\"z_index\":12,\"name\":\"Part 5\"}},{\"x\":0,\"y\":0,\"width\":0,\"height\":0,\"metadata\":{\"z_index\":11,\"name\":\"Part 6\"}},{\"x\":0,\"y\":0,\"width\":0,\"height\":0,\"metadata\":{\"z_index\":10,\"name\":\"Part 7\"}},{\"x\":0,\"y\":0,\"width\":0,\"height\":0,\"metadata\":{\"z_index\":9,\"name\":\"Part 8\"}},{\"x\":0,\"y\":0,\"width\":0,\"height\":0,\"metadata\":{\"z_index\":8,\"name\":\"Part 9\"}},{\"x\":0,\"y\":0,\"width\":0,\"height\":0,\"metadata\":{\"z_index\":7,\"name\":\"Part 10\"}},{\"x\":0,\"y\":0,\"width\":0,\"height\":0,\"metadata\":{\"z_index\":6,\"name\":\"Part 11\"}},{\"x\":0,\"y\":0,\"width\":0,\"height\":0,\"metadata\":{\"z_index\":5,\"name\":\"Part 12\"}},{\"x\":0,\"y\":0,\"width\":0,\"height\":0,\"metadata\":{\"z_index\":4,\"name\":\"Part 13\"}},{\"x\":0,\"y\":0,\"width\":0,\"height\":0,\"metadata\":{\"z_index\":3,\"name\":\"Part 14\"}},{\"x\":0,\"y\":0,\"width\":0,\"height\":0,\"metadata\":{\"z_index\":2,\"name\":\"Part 15\"}},{\"x\":0,\"y\":0,\"width\":0,\"height\":0,\"metadata\":{\"z_index\":1,\"name\":\"Part 16\"}}]"
+   }
+  },
+  {
+   "id": 25,
+   "type": "LayersFromBoundingBoxes",
+   "pos": [
+    1866.484375,
+    1789.9999593098958
+   ],
+   "size": [
+    292.2974609375,
+    166
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LayersFromBoundingBoxes"
+   },
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 31
+    },
+    {
+     "localized_name": "bboxes",
+     "name": "bboxes",
+     "type": "BOUNDING_BOX,ARRAY,STRING",
+     "link": 32
+    },
+    {
+     "localized_name": "mask",
+     "name": "mask",
+     "shape": 7,
+     "type": "MASK",
+     "link": null
+    },
+    {
+     "localized_name": "layers",
+     "name": "layers",
+     "shape": 7,
+     "type": "LAYERS",
+     "link": null
+    },
+    {
+     "localized_name": "crop_to_content",
+     "name": "crop_to_content",
+     "shape": 7,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "crop_to_content"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "canvas_width",
+     "name": "canvas_width",
+     "shape": 7,
+     "type": "INT",
+     "widget": {
+      "name": "canvas_width"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "canvas_height",
+     "name": "canvas_height",
+     "shape": 7,
+     "type": "INT",
+     "widget": {
+      "name": "canvas_height"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "LAYERS",
+     "name": "LAYERS",
+     "type": "LAYERS",
+     "links": [
+      33
+     ]
+    }
+   ],
+   "widgets_values": [
+    true,
+    0,
+    0
+   ],
+   "widgets_values_named": {
+    "crop_to_content": true,
+    "canvas_width": 0,
+    "canvas_height": 0
+   }
+  },
+  {
+   "id": 26,
+   "type": "ImageCompositor",
+   "pos": [
+    2396.484375,
+    1411.9999593098958
+   ],
+   "size": [
+    620,
+    720
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ImageCompositor"
+   },
+   "inputs": [
+    {
+     "localized_name": "layers",
+     "name": "layers",
+     "type": "LAYERS",
+     "link": 33
+    },
+    {
+     "localized_name": "compositor",
+     "name": "compositor",
+     "type": "COMPOSITOR",
+     "widget": {
+      "name": "compositor"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": null
+    },
+    {
+     "localized_name": "MASK",
+     "name": "MASK",
+     "type": "MASK",
+     "links": null
+    }
+   ],
+   "widgets_values": [
+    {}
+   ],
+   "widgets_values_named": {
+    "compositor": {}
+   }
+  },
+  {
+   "id": 27,
+   "type": "MarkdownNote",
+   "pos": [
+    2240,
+    0
+   ],
+   "size": [
+    520,
+    330
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "How to use (JanRT Studio)",
+   "properties": {},
+   "widgets_values": [
+    "## How to use (JanRT Studio)\nCore ComfyUI nodes only, **v0.49.0 or newer**. Models: the README, or the missing-models dialog.\n\n1. **Load Image:** your picture. The beach dancer from the video is `beach_dancer.png` in this folder: put it in `ComfyUI/input`.\n2. **Your part list:** front to back, one part per line, the background last. **Five to eight parts** work best; past about twelve, a real photo breaks into fragments.\n3. **Say where the face goes.** \"her flying hair\" took her face with it; \"her flying hair only, without the face\" and \"the dancer: head with face\" gave clean parts.\n4. **Run.** Qwen 3.5 9B reads the picture and writes Ming's plan (see *The plan*), and the layer count goes straight to the latent. About 100s for the whole run on a 16 GB card (1 MP, 12 steps).\n5. **Create Layered Image:** click *Open Compositor*, drag any layer, and **Download PSD** keeps every layer for Photoshop, GIMP or Inochi2D.\n\nChange **seed** if a part comes out wrong. Size: the *Size: 1 MP* node (megapixels)."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  }
+ ],
+ "links": [
+  [
+   1,
+   2,
+   0,
+   4,
+   2,
+   "STRING"
+  ],
+  [
+   2,
+   3,
+   0,
+   4,
+   0,
+   "STRING"
+  ],
+  [
+   3,
+   5,
+   0,
+   6,
+   0,
+   "CLIP"
+  ],
+  [
+   4,
+   4,
+   0,
+   6,
+   1,
+   "STRING"
+  ],
+  [
+   5,
+   1,
+   0,
+   6,
+   12,
+   "IMAGE"
+  ],
+  [
+   6,
+   6,
+   0,
+   7,
+   0,
+   "STRING"
+  ],
+  [
+   7,
+   6,
+   0,
+   8,
+   0,
+   "STRING"
+  ],
+  [
+   8,
+   8,
+   0,
+   9,
+   0,
+   "STRING"
+  ],
+  [
+   9,
+   1,
+   0,
+   10,
+   0,
+   "IMAGE"
+  ],
+  [
+   10,
+   10,
+   0,
+   11,
+   0,
+   "IMAGE"
+  ],
+  [
+   11,
+   12,
+   0,
+   13,
+   0,
+   "MODEL"
+  ],
+  [
+   12,
+   13,
+   0,
+   19,
+   0,
+   "MODEL"
+  ],
+  [
+   13,
+   14,
+   0,
+   16,
+   0,
+   "CLIP"
+  ],
+  [
+   17,
+   6,
+   0,
+   16,
+   1,
+   "STRING"
+  ],
+  [
+   18,
+   10,
+   0,
+   16,
+   3,
+   "IMAGE"
+  ],
+  [
+   15,
+   15,
+   0,
+   16,
+   5,
+   "VAE"
+  ],
+  [
+   14,
+   14,
+   0,
+   17,
+   0,
+   "CLIP"
+  ],
+  [
+   19,
+   10,
+   0,
+   17,
+   3,
+   "IMAGE"
+  ],
+  [
+   16,
+   15,
+   0,
+   17,
+   5,
+   "VAE"
+  ],
+  [
+   20,
+   11,
+   0,
+   18,
+   0,
+   "INT"
+  ],
+  [
+   21,
+   11,
+   1,
+   18,
+   1,
+   "INT"
+  ],
+  [
+   22,
+   9,
+   1,
+   18,
+   2,
+   "INT"
+  ],
+  [
+   23,
+   16,
+   0,
+   19,
+   6,
+   "CONDITIONING"
+  ],
+  [
+   24,
+   17,
+   0,
+   19,
+   7,
+   "CONDITIONING"
+  ],
+  [
+   25,
+   18,
+   0,
+   19,
+   8,
+   "LATENT"
+  ],
+  [
+   26,
+   19,
+   0,
+   20,
+   0,
+   "LATENT"
+  ],
+  [
+   27,
+   20,
+   0,
+   21,
+   0,
+   "LATENT"
+  ],
+  [
+   28,
+   21,
+   0,
+   22,
+   0,
+   "LATENT"
+  ],
+  [
+   29,
+   15,
+   0,
+   22,
+   1,
+   "VAE"
+  ],
+  [
+   30,
+   22,
+   0,
+   23,
+   0,
+   "IMAGE"
+  ],
+  [
+   31,
+   22,
+   0,
+   25,
+   0,
+   "IMAGE"
+  ],
+  [
+   32,
+   24,
+   0,
+   25,
+   1,
+   "STRING"
+  ],
+  [
+   33,
+   25,
+   0,
+   26,
+   0,
+   "LAYERS"
+  ]
+ ],
+ "groups": [
+  {
+   "id": "#3f5f7f",
+   "title": "1 · Your picture + your part list",
+   "bounding": [
+    0,
+    0,
+    519.9999660915798,
+    1068
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": "#5f4f7f",
+   "title": "2 · Planner: Qwen 3.5 9B writes Ming's plan",
+   "bounding": [
+    579.9999660915798,
+    0,
+    1579.99993218316,
+    1261.9999593098958
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": "#7a5a24",
+   "title": "3 · Ming 0.2 Layer: one run, every part",
+   "bounding": [
+    0,
+    1341.9999593098958,
+    1776.484375,
+    1055.9997728135847
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": "#3f6f4f",
+   "title": "4 · Layers → Create Layered Image → PSD",
+   "bounding": [
+    1836.484375,
+    1341.9999593098958,
+    1210,
+    849.9999999999998
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.37735853202850295,
+   "offset": [
+    1100.2575242415714,
+    304.999970882987
+   ]
+  }
+ },
+ "version": 0.4
+}

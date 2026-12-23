@@ -4,7 +4,7 @@ Every prompt behind the pictures in the video, exactly as we ran them. "Image 1"
 
 ## 1. A scene in words (Ideogram 4.6)
 
-Template in ComfyUI: **Ideogram 4.6 Dev: Image Edit**. Images 1-3 are her three photos: front, three-quarter, full body. Magic Prompt on, 12 steps, seed 1.
+Workflow: `scene_in_words.json`, set up with the night train. Images 1-3 are her three photos: front, three-quarter, full body. Magic Prompt on, 12 steps, seed 1. For another scene, paste the part before "Keep her face" into box 1 (box 2 stays).
 
 ### Red ribbon
 
@@ -42,7 +42,7 @@ Cinematic fashion editorial photograph, Christmas story. Waist-up. The woman sho
 Fantasy fashion editorial portrait photograph, Christmas story. Waist-up. The woman shown in image 1, image 2 and image 3 (one person: front, three-quarter and full-body photos) stands with huge sculpted white-feather angel wings rising behind her shoulders, the feathers tipped in gold leaf. She wears an ivory silk draped gown with a high draped neckline, and a thin hammered-gold halo crown. Behind her head a warm glowing ring of light backlights stray strands of hair and the edges of the feathers. Background: deep warm darkness with a few floating golden dust motes. Light: soft gold-toned light from the front left, the glowing ring as backlight. She looks straight into the lens. 105mm lens at f/2.8. Keep her face exactly as in the reference: the same facial features, face shape, eyes, nose, lips, skin tone, hair color, hair length and hairstyle; do not beautify, slim, lighten or de-age her. She is the only person in the picture. Calm, composed expression with closed lips. Clean, uncluttered set with only the one key prop. Real photograph, real skin texture with no retouching, sharp eyes, fine film grain. No text, titles or logos anywhere in the picture.
 ```
 
-The Klein pictures in this part use the same prompts and photos. Qwen 2.1 got only her front photo, so its prompts say "the woman in image 1".
+The Klein pictures in this part use the same prompts and photos, with its tags: `<ref_image_0>` for image 1, `<ref_image_1>` for image 2. Qwen 2.1 got only her front photo, so its prompts say "the woman in `<image1>`".
 
 ## 2. The fitting room (FLUX 3 Klein)
 
@@ -78,24 +78,24 @@ Luxury fashion editorial photograph, Christmas story. Three-quarter length from 
 
 ### The other fitting room pictures
 
-These ran in the official template, **FLUX 3 Image Klein Distilled: Image Edit**, with its prompt upsampler on. The upsampler rewrites your prompt with a second model, so your result will differ more from ours.
+These ran in the official template, **FLUX 3 Image Klein Distilled: Image Edit**, with its prompt upsampler on. There the pictures are tagged `<ref_image_0>`, `<ref_image_1>` and so on, starting at 0. The upsampler rewrites your prompt with a second model, so your result will differ more from ours.
 
 **Red velvet dress, snowy birch forest**
 
 ```text
-Luxury fashion editorial photograph, Christmas story, at blue hour in a snowy birch forest. Three-quarter length from the knees up. The woman shown in image 1, image 2 and image 3 (one person: front, three-quarter and full-body photos) wears the outfit that the other woman models in image 4, exactly as shown there: the same garment, cut, color, fabric, pattern and trim. Take only the clothes from image 4, nothing of that woman: not her face, hair, skin tone, shoes or background. She stands still among the white trunks, one hand resting lightly on a birch, her gaze direct. Heavy snow is falling; flakes close to the lens are sharp and glow like stars. Light: warm amber light from the right on her face and the dress, against the deep cool blue of dusk. 50mm lens at f/2.8, medium-format film look. Her face, hair and body come from image 1: the same facial features, face shape, eyes, nose, lips, hair color, hair length and hairstyle, and her own skin tone on her face, neck, shoulders, arms and hands; do not beautify, slim, lighten or de-age her. She is the only person in the picture. Calm expression with closed lips. Real photograph, real skin texture with no retouching, sharp eyes, fine film grain. No text, titles or logos anywhere in the picture.
+Luxury fashion editorial photograph, Christmas story, at blue hour in a snowy birch forest. Three-quarter length from the knees up. The woman shown in <ref_image_0>, <ref_image_1> and <ref_image_2> (one person: front, three-quarter and full-body photos) wears the outfit that the other woman models in <ref_image_3>, exactly as shown there: the same garment, cut, color, fabric, pattern and trim. Take only the clothes from <ref_image_3>, nothing of that woman: not her face, hair, skin tone, shoes or background. She stands still among the white trunks, one hand resting lightly on a birch, her gaze direct. Heavy snow is falling; flakes close to the lens are sharp and glow like stars. Light: warm amber light from the right on her face and the dress, against the deep cool blue of dusk. 50mm lens at f/2.8, medium-format film look. Her face, hair and body come from <ref_image_0>: the same facial features, face shape, eyes, nose, lips, hair color, hair length and hairstyle, and her own skin tone on her face, neck, shoulders, arms and hands; do not beautify, slim, lighten or de-age her. She is the only person in the picture. Calm expression with closed lips. Real photograph, real skin texture with no retouching, sharp eyes, fine film grain. No text, titles or logos anywhere in the picture.
 ```
 
 **Knit sweater dress, by the fire**
 
 ```text
-Intimate fashion editorial photograph, Christmas story, quiet luxury. Three-quarter length from the knees up. The woman shown in image 1, image 2 and image 3 (one person: front, three-quarter and full-body photos) wears the outfit that the other woman models in image 4, exactly as shown there: the same garment, cut, color, fabric, pattern and trim. Take only the clothes from image 4, nothing of that woman: not her face, hair, skin tone, shoes or background. She stands beside a large stone fireplace in a dark mountain chalet, one hand resting on the mantel, looking into the camera. Behind her, a tall undecorated fir tree with a few beeswax candles and a window with falling snow in blue evening light. Light: the fire is the key light, low and warm from the left, the window behind glows cool blue. 85mm lens at f/1.8, low-key. Her face, hair and body come from image 1: the same facial features, face shape, eyes, nose, lips, hair color, hair length and hairstyle, and her own skin tone on her face, neck, shoulders, arms and hands; do not beautify, slim, lighten or de-age her. She is the only person in the picture. Calm expression with closed lips. Real photograph, real skin texture with no retouching, sharp eyes, fine film grain. No text, titles or logos anywhere in the picture.
+Intimate fashion editorial photograph, Christmas story, quiet luxury. Three-quarter length from the knees up. The woman shown in <ref_image_0>, <ref_image_1> and <ref_image_2> (one person: front, three-quarter and full-body photos) wears the outfit that the other woman models in <ref_image_3>, exactly as shown there: the same garment, cut, color, fabric, pattern and trim. Take only the clothes from <ref_image_3>, nothing of that woman: not her face, hair, skin tone, shoes or background. She stands beside a large stone fireplace in a dark mountain chalet, one hand resting on the mantel, looking into the camera. Behind her, a tall undecorated fir tree with a few beeswax candles and a window with falling snow in blue evening light. Light: the fire is the key light, low and warm from the left, the window behind glows cool blue. 85mm lens at f/1.8, low-key. Her face, hair and body come from <ref_image_0>: the same facial features, face shape, eyes, nose, lips, hair color, hair length and hairstyle, and her own skin tone on her face, neck, shoulders, arms and hands; do not beautify, slim, lighten or de-age her. She is the only person in the picture. Calm expression with closed lips. Real photograph, real skin texture with no retouching, sharp eyes, fine film grain. No text, titles or logos anywhere in the picture.
 ```
 
 **Tartan gown, candles**
 
 ```text
-Luxury fashion editorial photograph, Christmas story. Three-quarter length from the knees up. The woman shown in image 1, image 2 and image 3 (one person: front, three-quarter and full-body photos) wears the outfit that the other woman models in image 4, exactly as shown there: the same garment, cut, color, fabric, pattern and trim. Take only the clothes from image 4, nothing of that woman: not her face, hair, skin tone, shoes or background. She stands beside a gilded Baroque chair, one hand on its carved back, with a calm, regal expression. Set: an oxblood lacquered wall, a tall brass candelabra with lit tapered candles beside her. Light: one large soft light high on the left, deep falloff into rich shadow, the candle flames adding warm points of light. Medium-format camera, 110mm lens at f/4, rich jewel tones. Her face, hair and body come from image 1: the same facial features, face shape, eyes, nose, lips, hair color, hair length and hairstyle, and her own skin tone on her face, neck, shoulders, arms and hands; do not beautify, slim, lighten or de-age her. She is the only person in the picture. Calm expression with closed lips. Real photograph, real skin texture with no retouching, sharp eyes, fine film grain. No text, titles or logos anywhere in the picture.
+Luxury fashion editorial photograph, Christmas story. Three-quarter length from the knees up. The woman shown in <ref_image_0>, <ref_image_1> and <ref_image_2> (one person: front, three-quarter and full-body photos) wears the outfit that the other woman models in <ref_image_3>, exactly as shown there: the same garment, cut, color, fabric, pattern and trim. Take only the clothes from <ref_image_3>, nothing of that woman: not her face, hair, skin tone, shoes or background. She stands beside a gilded Baroque chair, one hand on its carved back, with a calm, regal expression. Set: an oxblood lacquered wall, a tall brass candelabra with lit tapered candles beside her. Light: one large soft light high on the left, deep falloff into rich shadow, the candle flames adding warm points of light. Medium-format camera, 110mm lens at f/4, rich jewel tones. Her face, hair and body come from <ref_image_0>: the same facial features, face shape, eyes, nose, lips, hair color, hair length and hairstyle, and her own skin tone on her face, neck, shoulders, arms and hands; do not beautify, slim, lighten or de-age her. She is the only person in the picture. Calm expression with closed lips. Real photograph, real skin texture with no retouching, sharp eyes, fine film grain. No text, titles or logos anywhere in the picture.
 ```
 
 **No model in the shop photo (Ideogram 4.6 here)**
@@ -106,12 +106,12 @@ Luxury fashion editorial photograph, Christmas story. Three-quarter length from 
 
 ## 3. A photo you love (Qwen Image 2.1)
 
-Template in ComfyUI: **Qwen Image 2.1: Image Edit**, prompt enhancer off, 25 steps, seed 1. Image 1 is the photo you love, image 2 is her front photo.
+Workflow: `photo_you_love.json`. No prompt enhancer, 25 steps, seed 1. Image 1 is the photo you love, image 2 is her front photo. Keep the `<image1>` and `<image2>` tags.
 
 ### With the skin line (use this one)
 
 ```text
-Replace the woman in image 1 with the woman in image 2. Change her whole body to match image 2: her face, her hair, and the skin tone of her neck, shoulders, chest, arms and hands, so her skin is the same color everywhere. Keep the pose, the outfit, the camera framing, the lighting and everything else in image 1 unchanged; relight her to match the scene. Do not beautify, slim, lighten or darken her beyond the reference. Real photograph, natural skin texture.
+Replace the woman in <image1> with the woman in <image2>. Change her whole body to match <image2>: her face, her hair, and the skin tone of her neck, shoulders, chest, arms and hands, so her skin is the same color everywhere. Keep the pose, the outfit, the camera framing, the lighting and everything else in <image1> unchanged; relight her to match the scene. Do not beautify, slim, lighten or darken her beyond the reference. Real photograph, natural skin texture.
 ```
 
 ### The first try, without it
@@ -119,7 +119,7 @@ Replace the woman in image 1 with the woman in image 2. Change her whole body to
 Her T-shirt came along with this one.
 
 ```text
-Replace the woman in image 1 with the young woman in image 2. Keep the pose, the outfit, the camera framing, the lighting and everything else in image 1 unchanged; relight her face to match the scene. Her face must be exactly the reference: the same facial features, face shape, eyes, nose, lips, skin tone and hairstyle; do not beautify, slim, lighten or de-age her. Real photograph, natural skin texture.
+Replace the woman in <image1> with the young woman in <image2>. Keep the pose, the outfit, the camera framing, the lighting and everything else in <image1> unchanged; relight her face to match the scene. Her face must be exactly the reference: the same facial features, face shape, eyes, nose, lips, skin tone and hairstyle; do not beautify, slim, lighten or de-age her. Real photograph, natural skin texture.
 ```
 
 ## The three photos of her

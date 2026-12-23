@@ -1,0 +1,1421 @@
+{
+ "id": "a483fcdc-b857-43ad-9ddd-e624b17b18d1",
+ "revision": 0,
+ "last_node_id": 19,
+ "last_link_id": 21,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "LoadImage",
+   "pos": [
+    30,
+    70
+   ],
+   "size": [
+    330,
+    440
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "COMBO",
+     "widget": {
+      "name": "image"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "choose file to upload",
+     "name": "upload",
+     "type": "IMAGEUPLOAD",
+     "widget": {
+      "name": "upload"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1
+     ]
+    },
+    {
+     "localized_name": "MASK",
+     "name": "MASK",
+     "type": "MASK",
+     "links": null
+    }
+   ],
+   "title": "Image 1: her, front",
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "her_front.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "her_front.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 2,
+   "type": "LoadImage",
+   "pos": [
+    409.99996609157984,
+    70
+   ],
+   "size": [
+    330,
+    440
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "COMBO",
+     "widget": {
+      "name": "image"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "choose file to upload",
+     "name": "upload",
+     "type": "IMAGEUPLOAD",
+     "widget": {
+      "name": "upload"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      2
+     ]
+    },
+    {
+     "localized_name": "MASK",
+     "name": "MASK",
+     "type": "MASK",
+     "links": null
+    }
+   ],
+   "title": "Image 2: three-quarter",
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "her_three_quarter.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "her_three_quarter.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 3,
+   "type": "LoadImage",
+   "pos": [
+    30,
+    584
+   ],
+   "size": [
+    330,
+    440
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "COMBO",
+     "widget": {
+      "name": "image"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "choose file to upload",
+     "name": "upload",
+     "type": "IMAGEUPLOAD",
+     "widget": {
+      "name": "upload"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      3
+     ]
+    },
+    {
+     "localized_name": "MASK",
+     "name": "MASK",
+     "type": "MASK",
+     "links": null
+    }
+   ],
+   "title": "Image 3: full body",
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "her_full_body.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "her_full_body.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 4,
+   "type": "LoadImage",
+   "pos": [
+    409.99996609157984,
+    584
+   ],
+   "size": [
+    330,
+    440
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "COMBO",
+     "widget": {
+      "name": "image"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "choose file to upload",
+     "name": "upload",
+     "type": "IMAGEUPLOAD",
+     "widget": {
+      "name": "upload"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      4
+     ]
+    },
+    {
+     "localized_name": "MASK",
+     "name": "MASK",
+     "type": "MASK",
+     "links": null
+    }
+   ],
+   "title": "Image 4: the dress",
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "dress_red_velvet.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "dress_red_velvet.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 5,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    849.9999321831597,
+    70
+   ],
+   "size": [
+    560,
+    230
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "value",
+     "name": "value",
+     "type": "STRING",
+     "widget": {
+      "name": "value"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "STRING",
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      5
+     ]
+    }
+   ],
+   "title": "1. Who she is",
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "widgets_values": [
+    "The woman in image 1, image 2 and image 3 is one person: front, three-quarter and full-body photos. Keep her exactly: the same face, eyes, nose, lips, hair color, hair length and hairstyle, body, and her own skin tone on her face, neck, shoulders, arms and hands. Do not beautify, slim, lighten or de-age her. She is the only person in the picture."
+   ],
+   "widgets_values_named": {
+    "value": "The woman in image 1, image 2 and image 3 is one person: front, three-quarter and full-body photos. Keep her exactly: the same face, eyes, nose, lips, hair color, hair length and hairstyle, body, and her own skin tone on her face, neck, shoulders, arms and hands. Do not beautify, slim, lighten or de-age her. She is the only person in the picture."
+   }
+  },
+  {
+   "id": 6,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    849.9999321831597,
+    374
+   ],
+   "size": [
+    560,
+    200
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "value",
+     "name": "value",
+     "type": "STRING",
+     "widget": {
+      "name": "value"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "STRING",
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      6
+     ]
+    }
+   ],
+   "title": "2. What to take from the dress photo",
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "widgets_values": [
+    "She wears only the outfit that the other woman models in image 4, exactly as shown there: the same garment, cut, neckline, color, fabric, pattern and trim. Her own clothes from image 1, image 2 and image 3 are gone: no T-shirt under it, just her bare skin wherever the outfit leaves skin bare. Take only the clothes from image 4, nothing of that woman: not her face, hair, skin tone, shoes or background."
+   ],
+   "widgets_values_named": {
+    "value": "She wears only the outfit that the other woman models in image 4, exactly as shown there: the same garment, cut, neckline, color, fabric, pattern and trim. Her own clothes from image 1, image 2 and image 3 are gone: no T-shirt under it, just her bare skin wherever the outfit leaves skin bare. Take only the clothes from image 4, nothing of that woman: not her face, hair, skin tone, shoes or background."
+   }
+  },
+  {
+   "id": 7,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    849.9999321831597,
+    648
+   ],
+   "size": [
+    560,
+    300
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "value",
+     "name": "value",
+     "type": "STRING",
+     "widget": {
+      "name": "value"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "STRING",
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      8
+     ]
+    }
+   ],
+   "title": "3. The scene",
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "widgets_values": [
+    "Luxury fashion editorial photograph, Christmas story, at blue hour in a snowy birch forest. Three-quarter length from the knees up. She stands still among the white trunks, one hand resting lightly on a birch, her gaze direct, calm expression with closed lips. Heavy snow is falling; flakes close to the lens are sharp and glow like stars. Light: warm amber light from the right on her face and the dress, against the deep cool blue of dusk. 50mm lens at f/2.8, medium-format film look, real skin texture, sharp eyes, fine film grain. No text or logos."
+   ],
+   "widgets_values_named": {
+    "value": "Luxury fashion editorial photograph, Christmas story, at blue hour in a snowy birch forest. Three-quarter length from the knees up. She stands still among the white trunks, one hand resting lightly on a birch, her gaze direct, calm expression with closed lips. Heavy snow is falling; flakes close to the lens are sharp and glow like stars. Light: warm amber light from the right on her face and the dress, against the deep cool blue of dusk. 50mm lens at f/2.8, medium-format film look, real skin texture, sharp eyes, fine film grain. No text or logos."
+   }
+  },
+  {
+   "id": 8,
+   "type": "StringConcatenate",
+   "pos": [
+    1519.9998982747395,
+    572
+   ],
+   "size": [
+    320,
+    200
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "string_a",
+     "name": "string_a",
+     "type": "STRING",
+     "widget": {
+      "name": "string_a"
+     },
+     "link": 5
+    },
+    {
+     "localized_name": "string_b",
+     "name": "string_b",
+     "type": "STRING",
+     "widget": {
+      "name": "string_b"
+     },
+     "link": 6
+    },
+    {
+     "localized_name": "delimiter",
+     "name": "delimiter",
+     "type": "STRING",
+     "widget": {
+      "name": "delimiter"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "STRING",
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      7
+     ]
+    }
+   ],
+   "title": "Join 1 + 2",
+   "properties": {
+    "Node name for S&R": "StringConcatenate"
+   },
+   "widgets_values": [
+    "",
+    "",
+    "\n\n"
+   ],
+   "widgets_values_named": {
+    "string_a": "",
+    "string_b": "",
+    "delimiter": "\n\n"
+   }
+  },
+  {
+   "id": 9,
+   "type": "StringConcatenate",
+   "pos": [
+    1519.9998982747395,
+    846
+   ],
+   "size": [
+    320,
+    200
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "string_a",
+     "name": "string_a",
+     "type": "STRING",
+     "widget": {
+      "name": "string_a"
+     },
+     "link": 7
+    },
+    {
+     "localized_name": "string_b",
+     "name": "string_b",
+     "type": "STRING",
+     "widget": {
+      "name": "string_b"
+     },
+     "link": 8
+    },
+    {
+     "localized_name": "delimiter",
+     "name": "delimiter",
+     "type": "STRING",
+     "widget": {
+      "name": "delimiter"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "STRING",
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      9
+     ]
+    }
+   ],
+   "title": "Join + 3",
+   "properties": {
+    "Node name for S&R": "StringConcatenate"
+   },
+   "widgets_values": [
+    "",
+    "",
+    "\n\n"
+   ],
+   "widgets_values_named": {
+    "string_a": "",
+    "string_b": "",
+    "delimiter": "\n\n"
+   }
+  },
+  {
+   "id": 10,
+   "type": "UNETLoader",
+   "pos": [
+    1519.9998982747395,
+    70
+   ],
+   "size": [
+    400,
+    90
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "unet_name",
+     "name": "unet_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "unet_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "weight_dtype",
+     "name": "weight_dtype",
+     "type": "COMBO",
+     "widget": {
+      "name": "weight_dtype"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "MODEL",
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      15
+     ]
+    }
+   ],
+   "title": "FLUX 3 Klein",
+   "properties": {
+    "Node name for S&R": "UNETLoader",
+    "models": [
+     {
+      "name": "flux3-image-klein-int8-convrot.safetensors",
+      "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/diffusion_models/flux3-image-klein-int8-convrot.safetensors",
+      "hash": "847d8933548afd93df4af2cac2498e70891bf28d9dae06d695f536992e168fe2",
+      "hash_type": "SHA256",
+      "directory": "diffusion_models"
+     }
+    ]
+   },
+   "widgets_values": [
+    "flux3-image-klein-int8-convrot.safetensors",
+    "default"
+   ],
+   "widgets_values_named": {
+    "unet_name": "flux3-image-klein-int8-convrot.safetensors",
+    "weight_dtype": "default"
+   }
+  },
+  {
+   "id": 11,
+   "type": "CLIPLoader",
+   "pos": [
+    1519.9998982747395,
+    234
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "clip_name",
+     "name": "clip_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "clip_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "type",
+     "name": "type",
+     "type": "COMBO",
+     "widget": {
+      "name": "type"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "device",
+     "name": "device",
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "device"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CLIP",
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      10
+     ]
+    }
+   ],
+   "title": "Text encoder",
+   "properties": {
+    "Node name for S&R": "CLIPLoader",
+    "models": [
+     {
+      "name": "qwen3vl_4b_int8_convrot.safetensors",
+      "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/text_encoders/qwen3vl_4b_int8_convrot.safetensors",
+      "hash": "32de113cbf8282b02cbff0794b637b9d6676da09314a1db5a30bcea9bf4ee01c",
+      "hash_type": "SHA256",
+      "directory": "text_encoders"
+     }
+    ]
+   },
+   "widgets_values": [
+    "qwen3vl_4b_int8_convrot.safetensors",
+    "flux3",
+    "default"
+   ],
+   "widgets_values_named": {
+    "clip_name": "qwen3vl_4b_int8_convrot.safetensors",
+    "type": "flux3",
+    "device": "default"
+   }
+  },
+  {
+   "id": 12,
+   "type": "VAELoader",
+   "pos": [
+    1519.9998982747395,
+    428
+   ],
+   "size": [
+    400,
+    70
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "vae_name",
+     "name": "vae_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "vae_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "VAE",
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      14,
+      20
+     ]
+    }
+   ],
+   "title": "VAE",
+   "properties": {
+    "Node name for S&R": "VAELoader",
+    "models": [
+     {
+      "name": "flux2-vae.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Flux-2-Dev/resolve/main/split_files/vae/flux2-vae.safetensors",
+      "hash": "d64f3a68e1cc4f9f4e29b6e0da38a0204fe9a49f2d4053f0ec1fa1ca02f9c4b5",
+      "hash_type": "SHA256",
+      "directory": "vae"
+     }
+    ]
+   },
+   "widgets_values": [
+    "flux2-vae.safetensors"
+   ],
+   "widgets_values_named": {
+    "vae_name": "flux2-vae.safetensors"
+   }
+  },
+  {
+   "id": 13,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1969.9998643663193,
+    70
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "clip",
+     "name": "clip",
+     "type": "CLIP",
+     "link": 10
+    },
+    {
+     "localized_name": "text",
+     "name": "text",
+     "type": "STRING",
+     "widget": {
+      "name": "text"
+     },
+     "link": 9
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CONDITIONING",
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      11,
+      12
+     ]
+    }
+   ],
+   "title": "Prompt",
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    ""
+   ],
+   "widgets_values_named": {
+    "text": ""
+   }
+  },
+  {
+   "id": 14,
+   "type": "ConditioningZeroOut",
+   "pos": [
+    1969.9998643663193,
+    264
+   ],
+   "size": [
+    300,
+    40
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "conditioning",
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 11
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CONDITIONING",
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      13
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ConditioningZeroOut"
+   }
+  },
+  {
+   "id": 15,
+   "type": "ReferenceMultiLatent",
+   "pos": [
+    1969.9998643663193,
+    378
+   ],
+   "size": [
+    330,
+    260
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "positive",
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 12
+    },
+    {
+     "localized_name": "negative",
+     "name": "negative",
+     "shape": 7,
+     "type": "CONDITIONING",
+     "link": 13
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "shape": 7,
+     "type": "VAE",
+     "link": 14
+    },
+    {
+     "localized_name": "image0",
+     "name": "images.image0",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 1
+    },
+    {
+     "localized_name": "image1",
+     "name": "images.image1",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 2
+    },
+    {
+     "localized_name": "image2",
+     "name": "images.image2",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 3
+    },
+    {
+     "localized_name": "image3",
+     "name": "images.image3",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 4
+    },
+    {
+     "localized_name": "image4",
+     "name": "images.image4",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "localized_name": "resolution",
+     "name": "resolution",
+     "type": "COMFY_DYNAMICCOMBO_V3",
+     "widget": {
+      "name": "resolution"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "megapixels",
+     "name": "resolution.megapixels",
+     "type": "FLOAT",
+     "widget": {
+      "name": "resolution.megapixels"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "positive",
+     "name": "positive",
+     "type": "CONDITIONING",
+     "links": [
+      16
+     ]
+    },
+    {
+     "localized_name": "negative",
+     "name": "negative",
+     "type": "CONDITIONING",
+     "links": [
+      17
+     ]
+    },
+    {
+     "localized_name": "empty_latent",
+     "name": "empty_latent",
+     "type": "LATENT",
+     "links": [
+      18
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ReferenceMultiLatent"
+   },
+   "widgets_values": [
+    "resize",
+    2.05
+   ],
+   "widgets_values_named": {
+    "resolution": "resize",
+    "resolution.megapixels": 2.05
+   }
+  },
+  {
+   "id": 16,
+   "type": "KSampler",
+   "pos": [
+    1969.9998643663193,
+    712
+   ],
+   "size": [
+    330,
+    300
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 15
+    },
+    {
+     "localized_name": "positive",
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 16
+    },
+    {
+     "localized_name": "negative",
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 17
+    },
+    {
+     "localized_name": "latent_image",
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 18
+    },
+    {
+     "localized_name": "seed",
+     "name": "seed",
+     "type": "INT",
+     "widget": {
+      "name": "seed"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "steps",
+     "name": "steps",
+     "type": "INT",
+     "widget": {
+      "name": "steps"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "cfg",
+     "name": "cfg",
+     "type": "FLOAT",
+     "widget": {
+      "name": "cfg"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "sampler_name",
+     "name": "sampler_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "sampler_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "scheduler",
+     "name": "scheduler",
+     "type": "COMBO",
+     "widget": {
+      "name": "scheduler"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "denoise",
+     "name": "denoise",
+     "type": "FLOAT",
+     "widget": {
+      "name": "denoise"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "LATENT",
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      19
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    1,
+    "fixed",
+    16,
+    1,
+    "euler",
+    "simple",
+    1
+   ],
+   "widgets_values_named": {
+    "seed": 1,
+    "control_after_generate": "fixed",
+    "steps": 16,
+    "cfg": 1,
+    "sampler_name": "euler",
+    "scheduler": "simple",
+    "denoise": 1
+   }
+  },
+  {
+   "id": 17,
+   "type": "VAEDecode",
+   "pos": [
+    1969.9998643663193,
+    1086
+   ],
+   "size": [
+    140,
+    46
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "samples",
+     "name": "samples",
+     "type": "LATENT",
+     "link": 19
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 20
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      21
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 18,
+   "type": "SaveImage",
+   "pos": [
+    2409.9998304578994,
+    70
+   ],
+   "size": [
+    760,
+    1000
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "link": 21
+    },
+    {
+     "localized_name": "filename_prefix",
+     "name": "filename_prefix",
+     "type": "STRING",
+     "widget": {
+      "name": "filename_prefix"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "links": null
+    }
+   ],
+   "title": "Your Christmas portrait",
+   "properties": {},
+   "widgets_values": [
+    "fitting_room"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "fitting_room"
+   }
+  },
+  {
+   "id": 19,
+   "type": "MarkdownNote",
+   "pos": [
+    850,
+    1060
+   ],
+   "size": [
+    560,
+    470
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "How to use (JanRT Studio)",
+   "properties": {},
+   "widgets_values": [
+    "## The fitting room (JanRT Studio)\nCore ComfyUI nodes only, **v0.49.0 or newer**. Models: the README, or the missing-models dialog. FLUX 3 Klein is gated: accept its license on Hugging Face first.\n\n1. **Images 1-3: her.** Front, three-quarter, full body. Window light, plain shirt, plain wall.\n2. **Image 4: the dress.** A shop photo is fine, with or without a model in it.\n3. **Prompt box 1** says who she is, **box 2** what to take from the dress photo. They work as they are.\n4. **Prompt box 3: the scene.** Rewrite this one. Say where she is, what she does, and where the light comes from. More scenes: `PROMPTS.md`.\n5. **Run.** About 85s on a 16 GB card.\n\nTry `dress_tartan.png` in image 4 with the candle scene from `PROMPTS.md`. Not quite right? Change the **seed** in KSampler.\n\nUse photos of people who said yes, and tell her it's AI."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   15,
+   3,
+   "IMAGE"
+  ],
+  [
+   2,
+   2,
+   0,
+   15,
+   4,
+   "IMAGE"
+  ],
+  [
+   3,
+   3,
+   0,
+   15,
+   5,
+   "IMAGE"
+  ],
+  [
+   4,
+   4,
+   0,
+   15,
+   6,
+   "IMAGE"
+  ],
+  [
+   5,
+   5,
+   0,
+   8,
+   0,
+   "STRING"
+  ],
+  [
+   6,
+   6,
+   0,
+   8,
+   1,
+   "STRING"
+  ],
+  [
+   7,
+   8,
+   0,
+   9,
+   0,
+   "STRING"
+  ],
+  [
+   8,
+   7,
+   0,
+   9,
+   1,
+   "STRING"
+  ],
+  [
+   9,
+   9,
+   0,
+   13,
+   1,
+   "STRING"
+  ],
+  [
+   10,
+   11,
+   0,
+   13,
+   0,
+   "CLIP"
+  ],
+  [
+   11,
+   13,
+   0,
+   14,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   12,
+   13,
+   0,
+   15,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   13,
+   14,
+   0,
+   15,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   14,
+   12,
+   0,
+   15,
+   2,
+   "VAE"
+  ],
+  [
+   15,
+   10,
+   0,
+   16,
+   0,
+   "MODEL"
+  ],
+  [
+   16,
+   15,
+   0,
+   16,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   17,
+   15,
+   1,
+   16,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   18,
+   15,
+   2,
+   16,
+   3,
+   "LATENT"
+  ],
+  [
+   19,
+   16,
+   0,
+   17,
+   0,
+   "LATENT"
+  ],
+  [
+   20,
+   12,
+   0,
+   17,
+   1,
+   "VAE"
+  ],
+  [
+   21,
+   17,
+   0,
+   18,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [
+  {
+   "id": "#3f5f7f",
+   "title": "Her photos + the dress",
+   "bounding": [
+    0,
+    0,
+    769.9999321831597,
+    1084
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": "#5f4f7f",
+   "title": "The prompt",
+   "bounding": [
+    819.9999321831597,
+    0,
+    619.9999660915798,
+    1008
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": "#4a4f58",
+   "title": "FLUX 3 Klein (no need to touch)",
+   "bounding": [
+    1489.9998982747395,
+    0,
+    839.9999321831599,
+    1199.9999898274739
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": "#7a5a24",
+   "title": "The result",
+   "bounding": [
+    2379.9998304578994,
+    0,
+    820,
+    1130
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.5625000298023239,
+   "offset": [
+    159.99999152289496,
+    217.7777683587722
+   ]
+  }
+ },
+ "version": 0.4
+}
